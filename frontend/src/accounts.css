@@ -1,0 +1,26 @@
+.account-page,.account-loading{min-height:100dvh;background:#f4f7fe;color:#162440;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.account-loading{flex-direction:column;gap:20px}
+.account-page{padding:44px 6vw;gap:clamp(40px,8vw,150px);background:radial-gradient(ellipse at 18% 52%,#e0eaff,transparent 55%),linear-gradient(135deg,#f4f8ff,#fbfaff)}
+.account-intro{width:min(40vw,500px);position:relative}
+.account-brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:31px;letter-spacing:-1px}
+.account-brand img{width:42px}
+.account-intro h1{font-size:clamp(32px,3.4vw,54px);line-height:1.36;letter-spacing:-.03em;margin:44px 0 14px}
+.account-intro p,.account-page form p{color:#657795;line-height:1.65}
+.account-art{display:block;height:clamp(150px,29vh,310px);width:100%;object-fit:contain;object-position:left center;margin-top:20px}
+.account-page form{box-sizing:border-box;width:min(100%,440px);background:white;padding:clamp(25px,3.4vw,46px);border-radius:24px;box-shadow:0 18px 70px #284f9410;border:1px solid #e5ebf6}
+.account-page h2{font-size:27px;margin:0 0 5px}
+.account-page form p{margin:0 0 28px;font-size:15px}
+.account-page form label{display:block;margin-top:17px;font-weight:550;font-size:15px}
+.account-page input{display:block;box-sizing:border-box;width:100%;font:inherit;font-weight:400;color:#192643;background:#fbfcff;padding:14px;border:1px solid #d7e0f1;border-radius:11px;margin-top:8px}
+.account-page input:focus{outline:3px solid #2753ee15;border-color:#4468eb;background:white}
+.account-page form button{display:block;width:100%;cursor:pointer;border:0;font-weight:550}
+.account-submit{padding:15px 10px;border-radius:12px;background:#2855ef;color:white;margin:26px 0 14px}
+.account-submit:hover{background:#2046ca}
+.account-switch{background:transparent;padding:7px;color:#2855ef;font-size:14px}
+.account-page button:disabled{opacity:.55}
+.account-page form p[role=alert],.account-error{margin:14px 0 0;color:#af3920}
+.account-error{position:fixed;z-index:500;top:0;left:50%;transform:translateX(-50%);background:#fff4ec;padding:12px}
+.shop-account{display:flex;align-items:center;gap:10px;padding:7px 4px;flex-wrap:wrap;width:100%;font-size:13px}
+.shop-account span{flex:1;min-width:45px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#51627e}
+.shop-account button,.shop-account a,.account-loading button,.account-loading a{color:#2855ef;cursor:pointer;background:none;border:none;padding:4px 0}
+@media(max-width:760px){.account-page{flex-direction:column;gap:24px;padding:28px 18px}.account-intro{width:auto}.account-intro h1,.account-intro p,.account-art{display:none}.account-brand{font-size:26px}.account-brand img{width:36px}}

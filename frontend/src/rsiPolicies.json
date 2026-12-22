@@ -1,0 +1,531 @@
+{
+  "matrix": "9c4bd39a62edc3d046f1ba7e89647f195eadce95e5bb12f87090eb32de2623fe",
+  "simulated": true,
+  "published": false,
+  "rows": [
+    {
+      "name": "完整回答优先",
+      "kind": "catalog",
+      "pressure": 75,
+      "coverage": 100,
+      "note": "证据全部核实，且剩余时间较紧时才改成简答。",
+      "count": 84,
+      "families": 7,
+      "saved": 0,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": [
+        "few_changed_families",
+        "no_gain"
+      ]
+    },
+    {
+      "name": "完整回答优先",
+      "kind": "comparison",
+      "pressure": 75,
+      "coverage": 100,
+      "note": "证据全部核实，且剩余时间较紧时才改成简答。",
+      "count": 84,
+      "families": 7,
+      "saved": 0,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": [
+        "few_changed_families",
+        "no_gain"
+      ]
+    },
+    {
+      "name": "完整回答优先",
+      "kind": "cross_border",
+      "pressure": 75,
+      "coverage": 100,
+      "note": "证据全部核实，且剩余时间较紧时才改成简答。",
+      "count": 84,
+      "families": 7,
+      "saved": 0,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": [
+        "few_changed_families",
+        "no_gain"
+      ]
+    },
+    {
+      "name": "证据优先",
+      "kind": "catalog",
+      "pressure": 100,
+      "coverage": 100,
+      "note": "保持原时间阈值，要求先核实全部证据。",
+      "count": 84,
+      "families": 7,
+      "saved": 0,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": [
+        "few_changed_families",
+        "no_gain"
+      ]
+    },
+    {
+      "name": "证据优先",
+      "kind": "comparison",
+      "pressure": 100,
+      "coverage": 100,
+      "note": "保持原时间阈值，要求先核实全部证据。",
+      "count": 84,
+      "families": 7,
+      "saved": 0,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": [
+        "few_changed_families",
+        "no_gain"
+      ]
+    },
+    {
+      "name": "证据优先",
+      "kind": "cross_border",
+      "pressure": 100,
+      "coverage": 100,
+      "note": "保持原时间阈值，要求先核实全部证据。",
+      "count": 84,
+      "families": 7,
+      "saved": 0,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": [
+        "few_changed_families",
+        "no_gain"
+      ]
+    },
+    {
+      "name": "平衡简答",
+      "kind": "catalog",
+      "pressure": 125,
+      "coverage": 50,
+      "note": "至少核实一半证据，适当提前改成简答。",
+      "count": 84,
+      "families": 7,
+      "saved": 1470,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": []
+    },
+    {
+      "name": "平衡简答",
+      "kind": "comparison",
+      "pressure": 125,
+      "coverage": 50,
+      "note": "至少核实一半证据，适当提前改成简答。",
+      "count": 84,
+      "families": 7,
+      "saved": 1470,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": []
+    },
+    {
+      "name": "平衡简答",
+      "kind": "cross_border",
+      "pressure": 125,
+      "coverage": 50,
+      "note": "至少核实一半证据，适当提前改成简答。",
+      "count": 84,
+      "families": 7,
+      "saved": 1470,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": []
+    },
+    {
+      "name": "提前收尾",
+      "kind": "catalog",
+      "pressure": 150,
+      "coverage": 0,
+      "note": "时间稍紧就尝试简答，重点检查是否因此损失回答质量。",
+      "count": 84,
+      "families": 7,
+      "saved": 1470,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": []
+    },
+    {
+      "name": "提前收尾",
+      "kind": "comparison",
+      "pressure": 150,
+      "coverage": 0,
+      "note": "时间稍紧就尝试简答，重点检查是否因此损失回答质量。",
+      "count": 84,
+      "families": 7,
+      "saved": 1470,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": []
+    },
+    {
+      "name": "提前收尾",
+      "kind": "cross_border",
+      "pressure": 150,
+      "coverage": 0,
+      "note": "时间稍紧就尝试简答，重点检查是否因此损失回答质量。",
+      "count": 84,
+      "families": 7,
+      "saved": 1470,
+      "latency": 0,
+      "losses": 0,
+      "harm": 21,
+      "blocked": []
+    }
+  ],
+  "examples": [
+    {
+      "work_ms": 0,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 1,
+      "requested": 4,
+      "baseline": "partial",
+      "choices": {
+        "完整回答优先": "partial",
+        "证据优先": "partial",
+        "平衡简答": "partial",
+        "提前收尾": "partial"
+      }
+    },
+    {
+      "work_ms": 0,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 2,
+      "requested": 4,
+      "baseline": "partial",
+      "choices": {
+        "完整回答优先": "partial",
+        "证据优先": "partial",
+        "平衡简答": "partial",
+        "提前收尾": "partial"
+      }
+    },
+    {
+      "work_ms": 0,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 3,
+      "requested": 4,
+      "baseline": "partial",
+      "choices": {
+        "完整回答优先": "partial",
+        "证据优先": "partial",
+        "平衡简答": "partial",
+        "提前收尾": "partial"
+      }
+    },
+    {
+      "work_ms": 0,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 4,
+      "requested": 4,
+      "baseline": "partial",
+      "choices": {
+        "完整回答优先": "partial",
+        "证据优先": "partial",
+        "平衡简答": "partial",
+        "提前收尾": "partial"
+      }
+    },
+    {
+      "work_ms": 750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 1,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 2,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 3,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 4,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "compact",
+        "证据优先": "compact",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1000,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 1,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1000,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 2,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1000,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 3,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1000,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 4,
+      "requested": 4,
+      "baseline": "compact",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "compact",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1250,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 1,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1250,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 2,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1250,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 3,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1250,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 4,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "compact",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1500,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 1,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1500,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 2,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1500,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 3,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1500,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 4,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "compact"
+      }
+    },
+    {
+      "work_ms": 1750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 1,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "normal"
+      }
+    },
+    {
+      "work_ms": 1750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 2,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "normal"
+      }
+    },
+    {
+      "work_ms": 1750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 3,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "normal"
+      }
+    },
+    {
+      "work_ms": 1750,
+      "answer_ms": 1000,
+      "retrieval_ms": 800,
+      "verified": 4,
+      "requested": 4,
+      "baseline": "normal",
+      "choices": {
+        "完整回答优先": "normal",
+        "证据优先": "normal",
+        "平衡简答": "normal",
+        "提前收尾": "normal"
+      }
+    }
+  ]
+}

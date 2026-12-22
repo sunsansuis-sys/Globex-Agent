@@ -1,0 +1,39 @@
+.catalog-evidence {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f1f6f3;
+  color: #405b54;
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.catalog-evidence strong { color: #1d473c; font-size: 14px; }
+.catalog-evidence button {
+  border: 1px solid #77998d;
+  background: white;
+  color: #215644;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 9px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+.catalog-evidence button:disabled { opacity: .6; cursor: wait; }
+.compare-table td { overflow-wrap: anywhere; }
+.comparison-scroll .compare-table :is(th, td) { font-size: 13px; line-height: 1.55; }
+.comparison-scroll .compare-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  width: 90px;
+  color: #48615b;
+  background: #f1f6f3;
+  z-index: 1;
+}
+.offer-platform {
+  display: inline-block;
+  color: #215644;
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}

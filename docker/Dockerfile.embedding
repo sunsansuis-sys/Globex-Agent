@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN pip install --no-cache-dir "fastapi>=0.115,<1" "uvicorn>=0.30,<1" "sentence-transformers>=3.4,<6"
+COPY app/__init__.py app/
+COPY app/infrastructure/embedding/bge_worker.py app/infrastructure/embedding/
+COPY scripts/bge_m3_server.py scripts/
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+EXPOSE 8001

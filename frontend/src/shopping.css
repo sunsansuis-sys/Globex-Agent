@@ -1,0 +1,190 @@
+/* 首页和对话共用同一个输入框，首页保留自然的文档流。 */
+.globex-workbench main.start-page { padding-bottom: 44px; }
+.start-page #chat-panel {
+  width: min(100%, 860px);
+  margin: clamp(45px, 10vh, 136px) auto 0;
+  container-type: inline-size;
+}
+.shop-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 24px;
+}
+.shop-intro img { width: 33%; max-width: 284px; }
+.intro-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 13px/1.4 Arial, sans-serif;
+  color: var(--accent);
+  letter-spacing: 1.6px;
+}
+.intro-label svg { fill: currentColor; width: 18px; height: 18px; }
+.shop-intro h2 {
+  margin: 12px 0;
+  color: var(--ink);
+  font: 750 clamp(31px, 5.4cqw, 46px)/1.35 var(--sans);
+  letter-spacing: -.04em;
+}
+.shop-intro em { font-style: normal; color: var(--accent); }
+.shop-intro p { color: var(--muted); margin: 0; font-size: 15px; line-height: 1.8; }
+.shopping-view .composer-dock { background: linear-gradient(0deg, white 70%, transparent); }
+.shopping-view .composer-dock--welcome { position: relative; inset: auto; background: none; padding: 0; }
+.shopping-view .composer {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #d8dfef;
+  border-radius: 21px;
+  box-shadow: 0 10px 32px #223a7910, 0 2px 7px #223a7908;
+  backdrop-filter: none;
+}
+.start-page .composer {
+  border-color: #c0d0fc;
+  padding: 20px;
+  box-shadow: 0 12px 36px #28499e10, 0 3px 8px #28499e08, 0 0 0 4px #e7efff80;
+}
+.shopping-view .composer:focus-within {
+  border-color: #6385ff;
+  box-shadow: 0 10px 34px #2854f512, 0 0 0 4px #2854f50d;
+}
+.shopping-view .composer textarea { display: block; color: var(--ink); line-height: 1.6; min-height: 50px; }
+.start-page .composer textarea { min-height: 76px; }
+.shopping-view .composer textarea::placeholder { color: #78849a; }
+.composer .selected-plan { background: var(--sage); color: #2246c5; font-size: 13px; margin-bottom: 8px; }
+.composer .composer-plan-controls { padding: 0; margin: 0; gap: 8px; }
+.composer :is(.plan-picker-toggle,.composer-plan-toggle) {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 11px;
+  height: 35px;
+  background: #f7f9fd;
+  border: 1px solid #e6eaf2;
+  border-radius: 10px;
+  color: #3e4b63;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.composer :is(.plan-picker-toggle,.composer-plan-toggle) svg { width: 16px; height: 16px; }
+.composer :is(.plan-picker-toggle,.composer-plan-toggle):hover,
+.composer .plan-picker-toggle[aria-expanded=true] { color: var(--accent); background: var(--sage); border-color: #cbd9ff; }
+.composer .model-picker-trigger { color: #495772; }
+.composer .model-picker-trigger > svg:first-child { color: var(--accent); }
+.composer .send-button { height: 41px; min-width: 41px; border-radius: 50%; background: var(--accent); }
+.composer .send-button:disabled { opacity: .72; }
+.composer .send-button:enabled:hover { background: #1a41d3; }
+.composer .send-button.stop { border-radius: 15px; color: white; padding: 0 12px; }
+.composer .send-button svg { width: 22px; height: 22px; stroke-width: 2.2; }
+/* 首页工具浮层朝下避开上边界，对话区沿用向上展开。 */
+.start-page :is(.context-popover,.model-picker-panel,.slash-skill-menu) {
+  top: calc(100% + 10px);
+  bottom: auto;
+  max-height: min(450px, 46dvh);
+  overflow-y: auto;
+}
+.shop-ideas { margin-top: 38px; }
+.shop-ideas h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.shop-ideas h3 svg { color: var(--accent); stroke-width: 1.9; }
+.idea-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.idea-travel { background: #fff3d8; }
+.idea-audio { background: #e7eeff; }
+.idea-pack { background: #e0f7ee; }
+.idea-card {
+  position: relative;
+  text-align: left;
+  padding: 20px;
+  border-radius: 18px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  color: var(--ink);
+  transition: box-shadow .2s, transform .2s;
+}
+.idea-card strong { font-size: 17px; }
+.idea-card small { font-size: 13px; color: #47536a; margin-top: 3px; }
+.idea-card img { position: absolute; right: 4%; bottom: 7%; width: 42%; }
+.idea-card span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  margin-top: 28px;
+  background: #fffc;
+  border-radius: 50%;
+}
+.idea-card svg { width: 17px; height: 17px; stroke-width: 2; transform: rotate(-35deg); }
+.idea-card:enabled:hover { transform: translateY(-3px); box-shadow: 0 9px 18px #24335610; }
+.idea-card:enabled:hover span { background: var(--ink); color: white; }
+.shop-ideas .welcome-plan-disclosure { max-width: none; margin-top: 24px; }
+.shop-ideas .welcome-plan-disclosure summary {
+  font-size: 14px;
+  padding: 17px 2px;
+  color: #46536a;
+  gap: 9px;
+  border-color: var(--line);
+}
+.shop-ideas .welcome-plan-disclosure summary > svg { width: 17px; height: 17px; }
+.shop-ideas .welcome-plan-disclosure summary span { font-size: 13px; color: var(--accent); }
+.shop-ideas .welcome-plan-disclosure summary span svg { width: 16px; height: 16px; }
+@media (max-height: 810px) {
+  .start-page #chat-panel { margin-top: 38px; }
+  .shop-ideas { margin-top: 30px; }
+}
+@media (max-width: 1020px) {
+  .composer .model-picker-trigger { max-width: 145px; }
+  .composer .composer-actions { gap: 5px; }
+  .composer :is(.plan-picker-toggle,.composer-plan-toggle) { font-size: 12px; padding: 0 8px; }
+}
+@container (max-width: 735px) {
+  .idea-grid { gap: 10px; }
+  .idea-card { padding: 16px 12px; }
+  .idea-card img { width: 38%; bottom: 5%; }
+  .idea-card small { font-size: 12px; }
+  .shop-intro p { font-size: 13px; }
+}
+@container (max-width: 600px) {
+  .shop-intro { margin: 0 0 20px; gap: 0; }
+  .shop-intro h2 { font-size: clamp(21px, 7cqw, 31px); margin: 8px 0; }
+  .shop-intro p { max-width: 20em; text-wrap: balance; }
+  .intro-label { font-size: 11px; }
+  .idea-grid { grid-template-columns: 1fr; }
+  .idea-card { padding: 15px 18px 15px 96px; border-radius: 15px; }
+  .idea-card strong { font-size: 16px; }
+  .idea-card img { width: 65px; left: 14px; bottom: 6px; }
+  .idea-card span { position: absolute; right: 16px; top: calc(50% - 15px); margin: 0; }
+}
+@media (max-width: 590px), (min-width: 761px) and (max-width: 840px) {
+  .shopping-view .composer { padding: 14px 12px 10px; border-radius: 17px; }
+  .composer .composer-bottom { flex-wrap: wrap; }
+  .composer .composer-actions { width: 100%; }
+  .composer .model-picker { margin-right: auto; }
+  .composer .model-picker-trigger { max-width: 46vw; }
+  .composer .model-picker-panel { left: 0; right: auto; }
+  .composer .context-popover { right: -46px; max-width: calc(100vw - 60px); }
+  .composer .send-button { min-width: 38px; height: 38px; }
+  .start-page .composer textarea { min-height: 62px; }
+  .start-page #chat-panel { margin-top: 32px; }
+  .shop-ideas { margin-top: 28px; }
+  .shop-ideas h3 { margin-bottom: 12px; }
+  .shop-ideas .welcome-plan-disclosure { margin-top: 16px; }
+}
+@media (max-width: 530px) {
+  .composer .model-picker-panel { position: absolute; width: calc(100vw - 56px); }
+  .shop-intro img { width: 32%; }
+  .shop-intro p { word-break: keep-all; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .idea-card:enabled:hover { transform: none; }
+  .idea-card { transition: none; }
+}

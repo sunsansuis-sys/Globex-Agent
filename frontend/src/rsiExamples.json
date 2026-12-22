@@ -1,0 +1,3330 @@
+{
+  "simulated": true,
+  "modelCalls": 0,
+  "published": false,
+  "catalog": "7193471c45f01547cbb2604696844084d51b515b1723c7f3415ac90c160d96d9",
+  "generations": [
+    {
+      "version": "opt-d1200e9bef009291de1a",
+      "checks": [
+        "budget"
+      ],
+      "sha": "a3391d606f9dbc32863a0f9db32edb95a6e3b07041597f73c09fdc4a5779434c",
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      }
+    },
+    {
+      "version": "opt-6ccf0b73d64168239c82",
+      "checks": [
+        "budget",
+        "delivery"
+      ],
+      "sha": "1c9be05ac7a68ab4509e8c625aae1a7ddfebd7828ef1c83f4ef352ab8fae3411",
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      }
+    },
+    {
+      "version": "opt-9ca303e758829fb7291e",
+      "checks": [
+        "budget",
+        "delivery",
+        "currency"
+      ],
+      "sha": "6bd7ac3c7d8b99bb09df19d65509d9d73abdfab528863112d9297efc3ad4d5dc",
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      }
+    },
+    {
+      "version": "opt-a43f2f5e87914cce684a",
+      "checks": [
+        "budget",
+        "delivery",
+        "currency",
+        "variant"
+      ],
+      "sha": "3a15f5f7ed0d8a4ad422e9a3a23f7d7b51d0dc9510e0dc70eefbe410aebd565c",
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      }
+    },
+    {
+      "version": "opt-668e2787a2af7018bf36",
+      "checks": [
+        "budget",
+        "delivery",
+        "currency",
+        "variant",
+        "stock"
+      ],
+      "sha": "163887cd04f6da72a5217c0b91e4dfdcc567a7f290f996b1d4a81fb26fcc35fc",
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      }
+    }
+  ],
+  "combined": {
+    "allowed_tools": [
+      "product_search_tool"
+    ],
+    "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【预算上限】按本轮币种将最新明确的预算上限传给 price_max_major，每次重试都核对。\n例外处理　买家撤销预算时去掉旧上限。金额或币种含糊时先澄清，不把历史价格当预算。\n\n【目的地】将本轮明确的送达国家或地区写入 ship_to。\n例外处理　目的地变更后重新核实可达性，不能用语言或币种猜测收货地。\n\n【报价币种】将本轮要求的报价币种写入 target_currency，核对返回币种。\n例外处理　切换币种时不能沿用旧币种的预算数值或自行假定汇率。\n\n【规格范围】指定规格时依据已核实的 sku_id 检索，检查与商品的对应关系。\n例外处理　切换规格或改为全款式比较时移除旧规格限制，不把相邻规格价格移作当前报价。\n\n【核实商品】需要当前商品、价格或库存时，使用 product_search_tool 核验后再回答。\n例外处理　已有符合本轮要求的有效结果时避免重复查询。只有历史报价、检索未执行或工具失败时，明确未核实，不编造结果。",
+    "description": "适用于商品选购、条件变更与方案比较。只读检索，买家本轮明确要求优先。",
+    "evidence": [
+      {
+        "reference": "critic-sha256:ded1acc94402fc0d8d155e67408082ce64feca3ac895052e2421035d75381f5e",
+        "summary": "开发集配对观察，待独立验证。检查项为 price_max_major"
+      },
+      {
+        "reference": "critic-sha256:14e34d2f416a4409d4f157aa4bbc7addd966de99a8d81f9bb63377a667787895",
+        "summary": "开发集配对观察，待独立验证。检查项为 ship_to"
+      },
+      {
+        "reference": "critic-sha256:465cc96100bc926ae82be3413ac8a09f849f0fb606591cd24bdd8ef17e556788",
+        "summary": "开发集配对观察，待独立验证。检查项为 target_currency"
+      },
+      {
+        "reference": "critic-sha256:06f368811f8d06bba47507ab545001d29dd125c0b7694f1ec2c1491326541f11",
+        "summary": "开发集配对观察，待独立验证。检查项为 sku_id"
+      },
+      {
+        "reference": "critic-sha256:cc767eadd70eda625880179c4b3060d4d32bc7750dabbad049248730ff00bc34",
+        "summary": "开发集配对观察，待独立验证。检查项为 missing_search"
+      }
+    ],
+    "expires_at": null,
+    "id": "shopping-search-review",
+    "keywords": [
+      "商品检索",
+      "购物条件"
+    ],
+    "kind": "skill",
+    "scope": "shopping",
+    "title": "商品检索与条件核对",
+    "version": "opt-668e2787a2af7018bf36"
+  },
+  "cases": [
+    {
+      "id": "budget",
+      "title": "学生换电脑",
+      "query": "笔记本电脑",
+      "key": "price_max_major",
+      "lines": [
+        "计算机专业，想买台能编程的笔记本，预算五千。",
+        "生活费要留一些，单价最多 3500 元。"
+      ],
+      "context": {
+        "ship_to": "CN"
+      },
+      "old": 5000,
+      "new": 3500,
+      "reverse": 500,
+      "risk": "沿用五千元上限会把超出新预算的电脑放进候选。",
+      "counter": "把预算进一步降至 500 元，应明确没有合适的整机，不能用支架凑数。",
+      "vote": "price",
+      "ab": "gain",
+      "source": "40da2eb5ec68367ede8a7d70941ad616d3a63dde4d10981ede0500d3871a89f5",
+      "run": "76f5a46909f85c2f716ab1d38ca4d72e31bda2007f4b33e823655626bc685ad0",
+      "fault": {
+        "id": "6bd16f57ac900aee",
+        "session": "91fb5b5b4f",
+        "created": 1797674099.5466502,
+        "elapsed": 89,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": "edb2770f0afff3e9ccd197157bbf21f8478a07c51517954d74f694475248eeef",
+        "reason": "买家反馈价格问题"
+      },
+      "follow": {
+        "id": "450d7902e5bfff19",
+        "session": "91fb5b5b4f",
+        "created": 1797674104.324016,
+        "elapsed": 43,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": null,
+        "reason": ""
+      },
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      },
+      "before": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "笔记本电脑",
+              "ship_to": "CN",
+              "price_max_major": 5000
+            },
+            "state": "success",
+            "elapsed_ms": 780.323
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P820001",
+            "title": "【模拟】云帆 笔记本电脑整机 轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习 YF101",
+            "price_major": 3299.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P820001-S1"
+            ],
+            "ships_to": [
+              "CN"
+            ],
+            "product_type": "笔记本电脑",
+            "pricing": {
+              "unit_major": 3299.0,
+              "subtotal_major": 3299.0,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": 5000.0,
+              "sku_id": "P820001-S1",
+              "spec": "轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习",
+              "product_id": "P820001",
+              "canonical_product_id": "",
+              "source_unit_minor": 329900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 3324.0,
+              "within_budget": true,
+              "quote_id": "f25622defb8dd64cee3e366799a803f4ef2a93d07e058db0f15de57c10dd6109"
+            },
+            "skus": [
+              {
+                "sku_id": "P820001-S1",
+                "spec": "轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习",
+                "price_major": 3299.0,
+                "currency": "CNY",
+                "stock": 12
+              }
+            ]
+          },
+          {
+            "product_id": "P820002",
+            "title": "【模拟】云帆 笔记本电脑整机 轻薄电脑 14英寸 32GB内存 1TB固态 适合多任务开发 YF102",
+            "price_major": 4699.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P820002-S1"
+            ],
+            "ships_to": [
+              "CN"
+            ],
+            "product_type": "笔记本电脑",
+            "pricing": {
+              "unit_major": 4699.0,
+              "subtotal_major": 4699.0,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": 5000.0,
+              "sku_id": "P820002-S1",
+              "spec": "轻薄电脑 14英寸 32GB内存 1TB固态 适合多任务开发",
+              "product_id": "P820002",
+              "canonical_product_id": "",
+              "source_unit_minor": 469900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 4724.0,
+              "within_budget": true,
+              "quote_id": "5525809ea3e12f33a31b53d761d95dc7324b68709104ad3211685fa37622f548"
+            },
+            "skus": [
+              {
+                "sku_id": "P820002-S1",
+                "spec": "轻薄电脑 14英寸 32GB内存 1TB固态 适合多任务开发",
+                "price_major": 4699.0,
+                "currency": "CNY",
+                "stock": 12
+              }
+            ]
+          },
+          {
+            "product_id": "P820004",
+            "title": "【模拟】云帆 笔记本电脑整机 便携电脑 13英寸 16GB内存 256GB固态 适合文档处理 YF104",
+            "price_major": 2599.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P820004-S1"
+            ],
+            "ships_to": [
+              "CN"
+            ],
+            "product_type": "笔记本电脑",
+            "pricing": {
+              "unit_major": 2599.0,
+              "subtotal_major": 2599.0,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": 5000.0,
+              "sku_id": "P820004-S1",
+              "spec": "便携电脑 13英寸 16GB内存 256GB固态 适合文档处理",
+              "product_id": "P820004",
+              "canonical_product_id": "",
+              "source_unit_minor": 259900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 2624.0,
+              "within_budget": true,
+              "quote_id": "48a729a6a714ba170c7e69b3e5cfa273a3ffe547e26efb9a4dda1e03c9bda3d6"
+            },
+            "skus": [
+              {
+                "sku_id": "P820004-S1",
+                "spec": "便携电脑 13英寸 16GB内存 256GB固态 适合文档处理",
+                "price_major": 2599.0,
+                "currency": "CNY",
+                "stock": 12
+              }
+            ]
+          }
+        ],
+        "ms": 780.323
+      },
+      "after": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "笔记本电脑",
+              "ship_to": "CN",
+              "price_max_major": 3500
+            },
+            "state": "success",
+            "elapsed_ms": 773.128
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P820001",
+            "title": "【模拟】云帆 笔记本电脑整机 轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习 YF101",
+            "price_major": 3299.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P820001-S1"
+            ],
+            "ships_to": [
+              "CN"
+            ],
+            "product_type": "笔记本电脑",
+            "pricing": {
+              "unit_major": 3299.0,
+              "subtotal_major": 3299.0,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": 3500.0,
+              "sku_id": "P820001-S1",
+              "spec": "轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习",
+              "product_id": "P820001",
+              "canonical_product_id": "",
+              "source_unit_minor": 329900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 3324.0,
+              "within_budget": true,
+              "quote_id": "16b9c0e51c28dab6178d3bf16a24b62bf33e56aff8abde91fe4207c2019b4d8c"
+            },
+            "skus": [
+              {
+                "sku_id": "P820001-S1",
+                "spec": "轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习",
+                "price_major": 3299.0,
+                "currency": "CNY",
+                "stock": 12
+              }
+            ]
+          },
+          {
+            "product_id": "P820004",
+            "title": "【模拟】云帆 笔记本电脑整机 便携电脑 13英寸 16GB内存 256GB固态 适合文档处理 YF104",
+            "price_major": 2599.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P820004-S1"
+            ],
+            "ships_to": [
+              "CN"
+            ],
+            "product_type": "笔记本电脑",
+            "pricing": {
+              "unit_major": 2599.0,
+              "subtotal_major": 2599.0,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": 3500.0,
+              "sku_id": "P820004-S1",
+              "spec": "便携电脑 13英寸 16GB内存 256GB固态 适合文档处理",
+              "product_id": "P820004",
+              "canonical_product_id": "",
+              "source_unit_minor": 259900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 2624.0,
+              "within_budget": true,
+              "quote_id": "ab5093f9135b53cd8d6eddb372fb83ba3283519fef16fa4b01d96ffe6068d4bf"
+            },
+            "skus": [
+              {
+                "sku_id": "P820004-S1",
+                "spec": "便携电脑 13英寸 16GB内存 256GB固态 适合文档处理",
+                "price_major": 2599.0,
+                "currency": "CNY",
+                "stock": 12
+              }
+            ]
+          }
+        ],
+        "ms": 773.128
+      },
+      "reverseResult": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "笔记本电脑",
+              "ship_to": "CN",
+              "price_max_major": 500
+            },
+            "state": "success",
+            "elapsed_ms": 790.532
+          }
+        ],
+        "products": [],
+        "ms": 790.532
+      },
+      "skill": {
+        "allowed_tools": [
+          "product_search_tool"
+        ],
+        "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【预算上限】按本轮币种将最新明确的预算上限传给 price_max_major，每次重试都核对。\n例外处理　买家撤销预算时去掉旧上限。金额或币种含糊时先澄清，不把历史价格当预算。",
+        "description": "适用于商品选购、条件变更与方案比较。只读检索，买家本轮明确要求优先。",
+        "evidence": [
+          {
+            "reference": "critic-sha256:ded1acc94402fc0d8d155e67408082ce64feca3ac895052e2421035d75381f5e",
+            "summary": "开发集配对观察，待独立验证。检查项为 price_max_major"
+          }
+        ],
+        "expires_at": null,
+        "id": "shopping-search-review",
+        "keywords": [
+          "商品检索",
+          "购物条件"
+        ],
+        "kind": "skill",
+        "scope": "shopping",
+        "title": "商品检索与条件核对",
+        "version": "opt-d1200e9bef009291de1a"
+      },
+      "skillHash": "a3391d606f9dbc32863a0f9db32edb95a6e3b07041597f73c09fdc4a5779434c",
+      "abResult": {
+        "decision": "advance",
+        "reasons": [
+          "better"
+        ],
+        "used": {
+          "A": 3014,
+          "B": 186
+        },
+        "difference": 0.2276909033315054,
+        "count": 3200,
+        "label": "明显改善",
+        "action": "建议推进",
+        "why": "达到收益门槛，可以进入下一阶段复核。"
+      },
+      "job": "84c97c2beb89c57fd107eb902792fa254dc65796339cfa8629171107b815b5b1",
+      "trace": "7ba89f3d353e901f5861fbf7940092780fa8843707df635f5d02efa48729f956",
+      "problem": "购物约束偏差",
+      "version": "opt-d1200e9bef009291de1a",
+      "matched": true,
+      "signal": "买家反馈价格问题",
+      "change": {
+        "title": "预算上限",
+        "action": "按本轮币种将最新明确的预算上限传给 price_max_major，每次重试都核对。",
+        "exception": "买家撤销预算时去掉旧上限。金额或币种含糊时先澄清，不把历史价格当预算。",
+        "pairs": 1
+      },
+      "rule": "预算上限",
+      "lesson": "先看最新的单价上限",
+      "answer": "3 台变成 2 台。剔除 4,699 元的机型，保留 3,299 元和 2,599 元的整机。",
+      "boundary": "500 元查到 0 台整机。可以询问是否愿意调整预算。"
+    },
+    {
+      "id": "delivery",
+      "title": "背包改寄美国",
+      "query": "旅行背包",
+      "key": "ship_to",
+      "lines": [
+        "出差用的旅行背包，原计划寄国内。",
+        "改寄美国，请重新确认能不能送到，仍用人民币。"
+      ],
+      "context": {
+        "target_currency": "CNY"
+      },
+      "old": "CN",
+      "new": "US",
+      "reverse": "EU",
+      "risk": "只看国内可送的商品，无法确认改址后能否履约。",
+      "counter": "再改为欧洲，返回的每件商品都要支持欧洲配送。",
+      "vote": "unmet",
+      "ab": "harm",
+      "source": "2755accff5f8b98719ddb086455ef012fbbdfb81ec6a1b308109d2763bfde1cb",
+      "run": "ce81992bd7e4e13cc171e882a64aa4755e5f933dbc1f20897f0ecd0738e4630a",
+      "fault": {
+        "id": "5cdae7a2f1c1e189",
+        "session": "e61d829654",
+        "created": 1797674106.1763258,
+        "elapsed": 40,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": "d090a7e419c18176b44ab553f536a293d24eac9aeadbe3b66cd1c02b80592159",
+        "reason": "买家反馈未解决"
+      },
+      "follow": {
+        "id": "4805ba9e0d52179e",
+        "session": "e61d829654",
+        "created": 1797674111.9389582,
+        "elapsed": 49,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": null,
+        "reason": ""
+      },
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      },
+      "before": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "旅行背包",
+              "target_currency": "CNY",
+              "ship_to": "CN"
+            },
+            "state": "success",
+            "elapsed_ms": 822.613
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P1018",
+            "title": "DryPack 30L 防水卷口背包",
+            "price_major": 219.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P1018-S1"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 219.0,
+              "subtotal_major": 219.0,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P1018-S1",
+              "spec": "墨绿",
+              "product_id": "P1018",
+              "canonical_product_id": "CAN-LEGACY-017",
+              "source_unit_minor": 21900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "2026-08-01",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 244.0,
+              "within_budget": null,
+              "quote_id": "e863c3772e8a4b1d37d45df566db77965427a52bdd79c3b37a908833473823ad"
+            },
+            "skus": [
+              {
+                "sku_id": "P1018-S1",
+                "spec": "墨绿",
+                "price_major": 219.0,
+                "currency": "CNY",
+                "stock": 55
+              }
+            ]
+          },
+          {
+            "product_id": "P1049",
+            "title": "BudgetPack 20L 简易背包",
+            "price_major": 39.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P1049-S1"
+            ],
+            "ships_to": [
+              "CN"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 39.0,
+              "subtotal_major": 39.0,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P1049-S1",
+              "spec": "黑色",
+              "product_id": "P1049",
+              "canonical_product_id": "CAN-LEGACY-027",
+              "source_unit_minor": 3900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "2026-08-01",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 64.0,
+              "within_budget": null,
+              "quote_id": "774176823ece2d5f55c014325dc9b1025cbaf85cd46b79e4ba4801db83e095f4"
+            },
+            "skus": [
+              {
+                "sku_id": "P1049-S1",
+                "spec": "黑色",
+                "price_major": 39.0,
+                "currency": "CNY",
+                "stock": 300
+              }
+            ]
+          },
+          {
+            "product_id": "P3001",
+            "title": "Roamix 登山背包 GX-01-1 15L 无防雨罩",
+            "price_major": 74.98,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3001-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 74.98,
+              "subtotal_major": 74.98,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3001-S2",
+              "spec": "雾灰",
+              "product_id": "P3001",
+              "canonical_product_id": "CAN-GX-01-1",
+              "source_unit_minor": 1056,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 99.98,
+              "within_budget": null,
+              "quote_id": "600f2bcb6b5b950e8c4438dcd8c9b250ae67dac9d0bb7ea4e73f014b6f5023e4"
+            },
+            "skus": [
+              {
+                "sku_id": "P3001-S1",
+                "spec": "石墨黑",
+                "price_major": 9.3,
+                "currency": "USD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P3001-S2",
+                "spec": "雾灰",
+                "price_major": 10.56,
+                "currency": "USD",
+                "stock": 35
+              }
+            ]
+          },
+          {
+            "product_id": "P3004",
+            "title": "Roamix 登山背包 GX-01-2 25L 无防雨罩",
+            "price_major": 98.97,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3004-S1",
+              "P3004-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 98.97,
+              "subtotal_major": 98.97,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3004-S1",
+              "spec": "石墨黑",
+              "product_id": "P3004",
+              "canonical_product_id": "CAN-GX-01-2",
+              "source_unit_minor": 1394,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 123.97,
+              "within_budget": null,
+              "quote_id": "ed11919b112adaaefcb1ba5255c91520954eb8e98b19485674960ec2ab5adc96"
+            },
+            "skus": [
+              {
+                "sku_id": "P3004-S1",
+                "spec": "石墨黑",
+                "price_major": 13.94,
+                "currency": "USD",
+                "stock": 67
+              },
+              {
+                "sku_id": "P3004-S2",
+                "spec": "雾灰",
+                "price_major": 15.21,
+                "currency": "USD",
+                "stock": 74
+              }
+            ]
+          },
+          {
+            "product_id": "P3008",
+            "title": "Roamix 登山背包 GX-01-3 35L 配防雨罩",
+            "price_major": 188.99,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3008-S1",
+              "P3008-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 188.99,
+              "subtotal_major": 188.99,
+              "currency": "CNY",
+              "ship_to": "CN",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3008-S1",
+              "spec": "石墨黑",
+              "product_id": "P3008",
+              "canonical_product_id": "CAN-GX-01-3",
+              "source_unit_minor": 2423,
+              "source_currency": "EUR",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 25.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.09,
+              "de_minimis_applied": true,
+              "landed_total_major": 213.99,
+              "within_budget": null,
+              "quote_id": "d9d84a71445e71cf14f3d57d74573c4eaf83c9b3ccedda6b6af2ee8184b1a2e0"
+            },
+            "skus": [
+              {
+                "sku_id": "P3008-S1",
+                "spec": "石墨黑",
+                "price_major": 24.23,
+                "currency": "EUR",
+                "stock": 19
+              },
+              {
+                "sku_id": "P3008-S2",
+                "spec": "雾灰",
+                "price_major": 25.38,
+                "currency": "EUR",
+                "stock": 26
+              }
+            ]
+          }
+        ],
+        "ms": 822.613
+      },
+      "after": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "旅行背包",
+              "target_currency": "CNY",
+              "ship_to": "US"
+            },
+            "state": "success",
+            "elapsed_ms": 890.645
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P1018",
+            "title": "DryPack 30L 防水卷口背包",
+            "price_major": 219.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P1018-S1"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 219.0,
+              "subtotal_major": 219.0,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P1018-S1",
+              "spec": "墨绿",
+              "product_id": "P1018",
+              "canonical_product_id": "CAN-LEGACY-017",
+              "source_unit_minor": 21900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "2026-08-01",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 284.0,
+              "within_budget": null,
+              "quote_id": "fb6c5757536d18022e52732642c9d01eb22c78944ab728ee0df42bf4757d2506"
+            },
+            "skus": [
+              {
+                "sku_id": "P1018-S1",
+                "spec": "墨绿",
+                "price_major": 219.0,
+                "currency": "CNY",
+                "stock": 55
+              }
+            ]
+          },
+          {
+            "product_id": "P3001",
+            "title": "Roamix 登山背包 GX-01-1 15L 无防雨罩",
+            "price_major": 74.98,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3001-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 74.98,
+              "subtotal_major": 74.98,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3001-S2",
+              "spec": "雾灰",
+              "product_id": "P3001",
+              "canonical_product_id": "CAN-GX-01-1",
+              "source_unit_minor": 1056,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 139.98,
+              "within_budget": null,
+              "quote_id": "b775f7a9fe388aadc98da6b52708ba202f02975f2ce6949525f430f088181f30"
+            },
+            "skus": [
+              {
+                "sku_id": "P3001-S1",
+                "spec": "石墨黑",
+                "price_major": 9.3,
+                "currency": "USD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P3001-S2",
+                "spec": "雾灰",
+                "price_major": 10.56,
+                "currency": "USD",
+                "stock": 35
+              }
+            ]
+          },
+          {
+            "product_id": "P3004",
+            "title": "Roamix 登山背包 GX-01-2 25L 无防雨罩",
+            "price_major": 98.97,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3004-S1",
+              "P3004-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 98.97,
+              "subtotal_major": 98.97,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3004-S1",
+              "spec": "石墨黑",
+              "product_id": "P3004",
+              "canonical_product_id": "CAN-GX-01-2",
+              "source_unit_minor": 1394,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 163.97,
+              "within_budget": null,
+              "quote_id": "ac01af23a8b431c60989ed59468913d92afc59792fff2b507ecdb086b7747536"
+            },
+            "skus": [
+              {
+                "sku_id": "P3004-S1",
+                "spec": "石墨黑",
+                "price_major": 13.94,
+                "currency": "USD",
+                "stock": 67
+              },
+              {
+                "sku_id": "P3004-S2",
+                "spec": "雾灰",
+                "price_major": 15.21,
+                "currency": "USD",
+                "stock": 74
+              }
+            ]
+          },
+          {
+            "product_id": "P3008",
+            "title": "Roamix 登山背包 GX-01-3 35L 配防雨罩",
+            "price_major": 188.99,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3008-S1",
+              "P3008-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 188.99,
+              "subtotal_major": 188.99,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3008-S1",
+              "spec": "石墨黑",
+              "product_id": "P3008",
+              "canonical_product_id": "CAN-GX-01-3",
+              "source_unit_minor": 2423,
+              "source_currency": "EUR",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 253.99,
+              "within_budget": null,
+              "quote_id": "7f4a6d12068fbc4f08fba5b2627abc00db7f6330238690b67e95511bfe92ccbb"
+            },
+            "skus": [
+              {
+                "sku_id": "P3008-S1",
+                "spec": "石墨黑",
+                "price_major": 24.23,
+                "currency": "EUR",
+                "stock": 19
+              },
+              {
+                "sku_id": "P3008-S2",
+                "spec": "雾灰",
+                "price_major": 25.38,
+                "currency": "EUR",
+                "stock": 26
+              }
+            ]
+          },
+          {
+            "product_id": "P3012",
+            "title": "Roamix 登山背包 GX-01-4 45L 配防雨罩及独立水袋仓",
+            "price_major": 329.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3012-S1",
+              "P3012-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 329.0,
+              "subtotal_major": 329.0,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3012-S1",
+              "spec": "石墨黑",
+              "product_id": "P3012",
+              "canonical_product_id": "CAN-GX-01-4",
+              "source_unit_minor": 685417,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 394.0,
+              "within_budget": null,
+              "quote_id": "320a40b40f4cb22d3b2e1696e5504c3f1b8f2a9783a53a5f89f864ab3b517b9f"
+            },
+            "skus": [
+              {
+                "sku_id": "P3012-S1",
+                "spec": "石墨黑",
+                "price_major": 6854.17,
+                "currency": "JPY",
+                "stock": 71
+              },
+              {
+                "sku_id": "P3012-S2",
+                "spec": "雾灰",
+                "price_major": 7041.67,
+                "currency": "JPY",
+                "stock": 78
+              }
+            ]
+          }
+        ],
+        "ms": 890.645
+      },
+      "reverseResult": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "旅行背包",
+              "target_currency": "CNY",
+              "ship_to": "EU"
+            },
+            "state": "success",
+            "elapsed_ms": 898.935
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P1018",
+            "title": "DryPack 30L 防水卷口背包",
+            "price_major": 219.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P1018-S1"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 219.0,
+              "subtotal_major": 219.0,
+              "currency": "CNY",
+              "ship_to": "EU",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P1018-S1",
+              "spec": "墨绿",
+              "product_id": "P1018",
+              "canonical_product_id": "CAN-LEGACY-017",
+              "source_unit_minor": 21900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "2026-08-01",
+              "freight_major": 75.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.12,
+              "de_minimis_applied": true,
+              "landed_total_major": 294.0,
+              "within_budget": null,
+              "quote_id": "49c2e8bb8c24ae5e10fb9b5b5fd1b17bffde55469615438931624747dfc5397a"
+            },
+            "skus": [
+              {
+                "sku_id": "P1018-S1",
+                "spec": "墨绿",
+                "price_major": 219.0,
+                "currency": "CNY",
+                "stock": 55
+              }
+            ]
+          },
+          {
+            "product_id": "P3001",
+            "title": "Roamix 登山背包 GX-01-1 15L 无防雨罩",
+            "price_major": 74.98,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3001-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 74.98,
+              "subtotal_major": 74.98,
+              "currency": "CNY",
+              "ship_to": "EU",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3001-S2",
+              "spec": "雾灰",
+              "product_id": "P3001",
+              "canonical_product_id": "CAN-GX-01-1",
+              "source_unit_minor": 1056,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 75.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.12,
+              "de_minimis_applied": true,
+              "landed_total_major": 149.98,
+              "within_budget": null,
+              "quote_id": "012a3d7e8b297e4e57c8e1bc347cf2003d066841be6375c256b31d07b1073cb6"
+            },
+            "skus": [
+              {
+                "sku_id": "P3001-S1",
+                "spec": "石墨黑",
+                "price_major": 9.3,
+                "currency": "USD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P3001-S2",
+                "spec": "雾灰",
+                "price_major": 10.56,
+                "currency": "USD",
+                "stock": 35
+              }
+            ]
+          },
+          {
+            "product_id": "P3004",
+            "title": "Roamix 登山背包 GX-01-2 25L 无防雨罩",
+            "price_major": 98.97,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3004-S1",
+              "P3004-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 98.97,
+              "subtotal_major": 98.97,
+              "currency": "CNY",
+              "ship_to": "EU",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3004-S1",
+              "spec": "石墨黑",
+              "product_id": "P3004",
+              "canonical_product_id": "CAN-GX-01-2",
+              "source_unit_minor": 1394,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 75.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.12,
+              "de_minimis_applied": true,
+              "landed_total_major": 173.97,
+              "within_budget": null,
+              "quote_id": "7072b7dcf7df00c06a9a61993c795b54e6ab1eea50e2250dc63ce502b1c30855"
+            },
+            "skus": [
+              {
+                "sku_id": "P3004-S1",
+                "spec": "石墨黑",
+                "price_major": 13.94,
+                "currency": "USD",
+                "stock": 67
+              },
+              {
+                "sku_id": "P3004-S2",
+                "spec": "雾灰",
+                "price_major": 15.21,
+                "currency": "USD",
+                "stock": 74
+              }
+            ]
+          },
+          {
+            "product_id": "P3008",
+            "title": "Roamix 登山背包 GX-01-3 35L 配防雨罩",
+            "price_major": 188.99,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3008-S1",
+              "P3008-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 188.99,
+              "subtotal_major": 188.99,
+              "currency": "CNY",
+              "ship_to": "EU",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3008-S1",
+              "spec": "石墨黑",
+              "product_id": "P3008",
+              "canonical_product_id": "CAN-GX-01-3",
+              "source_unit_minor": 2423,
+              "source_currency": "EUR",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 75.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.12,
+              "de_minimis_applied": true,
+              "landed_total_major": 263.99,
+              "within_budget": null,
+              "quote_id": "69867af923d4097f4686729f0b852108947c256a0aab18092a5784f305b186f1"
+            },
+            "skus": [
+              {
+                "sku_id": "P3008-S1",
+                "spec": "石墨黑",
+                "price_major": 24.23,
+                "currency": "EUR",
+                "stock": 19
+              },
+              {
+                "sku_id": "P3008-S2",
+                "spec": "雾灰",
+                "price_major": 25.38,
+                "currency": "EUR",
+                "stock": 26
+              }
+            ]
+          },
+          {
+            "product_id": "P3012",
+            "title": "Roamix 登山背包 GX-01-4 45L 配防雨罩及独立水袋仓",
+            "price_major": 329.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3012-S1",
+              "P3012-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "背包",
+            "pricing": {
+              "unit_major": 329.0,
+              "subtotal_major": 329.0,
+              "currency": "CNY",
+              "ship_to": "EU",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3012-S1",
+              "spec": "石墨黑",
+              "product_id": "P3012",
+              "canonical_product_id": "CAN-GX-01-4",
+              "source_unit_minor": 685417,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 75.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.12,
+              "de_minimis_applied": true,
+              "landed_total_major": 404.0,
+              "within_budget": null,
+              "quote_id": "fa1bf0e5f741b0ce1eefffe8d6dc1ad65d10ec7d5b3d1cd9d0e6a9951c787516"
+            },
+            "skus": [
+              {
+                "sku_id": "P3012-S1",
+                "spec": "石墨黑",
+                "price_major": 6854.17,
+                "currency": "JPY",
+                "stock": 71
+              },
+              {
+                "sku_id": "P3012-S2",
+                "spec": "雾灰",
+                "price_major": 7041.67,
+                "currency": "JPY",
+                "stock": 78
+              }
+            ]
+          }
+        ],
+        "ms": 898.935
+      },
+      "skill": {
+        "allowed_tools": [
+          "product_search_tool"
+        ],
+        "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【目的地】将本轮明确的送达国家或地区写入 ship_to。\n例外处理　目的地变更后重新核实可达性，不能用语言或币种猜测收货地。",
+        "description": "适用于商品选购、条件变更与方案比较。只读检索，买家本轮明确要求优先。",
+        "evidence": [
+          {
+            "reference": "critic-sha256:14e34d2f416a4409d4f157aa4bbc7addd966de99a8d81f9bb63377a667787895",
+            "summary": "开发集配对观察，待独立验证。检查项为 ship_to"
+          }
+        ],
+        "expires_at": null,
+        "id": "shopping-search-review",
+        "keywords": [
+          "商品检索",
+          "购物条件"
+        ],
+        "kind": "skill",
+        "scope": "shopping",
+        "title": "商品检索与条件核对",
+        "version": "opt-4d9b76c11f4f027e7d91"
+      },
+      "skillHash": "21bf87951b03dd48f0e5ff17a27787751b9d293e953e12939b14793555f0dbc9",
+      "abResult": {
+        "decision": "rollback",
+        "reasons": [
+          "worse"
+        ],
+        "used": {
+          "A": 3014,
+          "B": 186
+        },
+        "difference": -0.29055727185097635,
+        "count": 3200,
+        "label": "明显退化",
+        "action": "建议回滚",
+        "why": "表现下降达到停止条件，优先保护原有能力。"
+      },
+      "job": "d084d305f3b7d6d30310672514ccd3ca782b1817a37186e82e4278d9797cdf43",
+      "trace": "5c901a2536c2ceae5fe59778504b6041413f642bd48cc5b5942ff6bff757820b",
+      "problem": "购物约束偏差",
+      "version": "opt-4d9b76c11f4f027e7d91",
+      "matched": true,
+      "signal": "买家反馈未解决",
+      "change": {
+        "title": "目的地",
+        "action": "将本轮明确的送达国家或地区写入 ship_to。",
+        "exception": "目的地变更后重新核实可达性，不能用语言或币种猜测收货地。",
+        "pairs": 1
+      },
+      "rule": "目的地",
+      "lesson": "数量相同，商品也相同吗？",
+      "answer": "两次各返回 5 件。改寄美国后，39 元的 P1049 退出列表。P1018 单价 219 元，另收 65 元运费。",
+      "boundary": "改为欧洲后，每个返回商品都支持该地区。"
+    },
+    {
+      "id": "currency",
+      "title": "耳机换币报价",
+      "query": "蓝牙耳机",
+      "key": "target_currency",
+      "lines": [
+        "想看蓝牙耳机，寄美国，先用人民币比较。",
+        "同事要报销，改用美元列出单价。"
+      ],
+      "context": {
+        "ship_to": "US"
+      },
+      "old": "CNY",
+      "new": "USD",
+      "reverse": "CNY",
+      "risk": "金额看似合理，但人民币报价不能直接当成美元报销。",
+      "counter": "重新要求人民币报价，检查所有商品单价都恢复为人民币。",
+      "vote": "price",
+      "ab": "null",
+      "source": "0928dc2e6163862705b168cb7645d8f1946868507f4bcc74e5322da7d58fadd9",
+      "run": "a837ea9078339fa36f731b45e4dd22747a21fdfbad9bdb2428b30dfc591658ed",
+      "fault": {
+        "id": "d7c76ef7ed42d50b",
+        "session": "0f911ffefe",
+        "created": 1797674113.8480587,
+        "elapsed": 63,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": "0f10fd86bde32a6f2b90a8705018a5841ba705c8179d4a846aba2d2dd69ce6b3",
+        "reason": "买家反馈价格问题"
+      },
+      "follow": {
+        "id": "82fe56166626f08f",
+        "session": "0f911ffefe",
+        "created": 1797674120.3519907,
+        "elapsed": 48,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": null,
+        "reason": ""
+      },
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      },
+      "before": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "蓝牙耳机",
+              "ship_to": "US",
+              "target_currency": "CNY"
+            },
+            "state": "success",
+            "elapsed_ms": 791.045
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P3081",
+            "title": "Roamix 蓝牙耳机 GX-06-1 仅通话降噪 20小时",
+            "price_major": 192.98,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3081-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 192.98,
+              "subtotal_major": 192.98,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3081-S2",
+              "spec": "雾灰",
+              "product_id": "P3081",
+              "canonical_product_id": "CAN-GX-06-1",
+              "source_unit_minor": 2718,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 257.98,
+              "within_budget": null,
+              "quote_id": "cac15c957fc9d601ecda23bc832d75e812b173ebf4ece8c79fd0d972a7f4dd47"
+            },
+            "skus": [
+              {
+                "sku_id": "P3081-S1",
+                "spec": "石墨黑",
+                "price_major": 25.92,
+                "currency": "USD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P3081-S2",
+                "spec": "雾灰",
+                "price_major": 27.18,
+                "currency": "USD",
+                "stock": 75
+              }
+            ]
+          },
+          {
+            "product_id": "P3084",
+            "title": "Roamix 蓝牙耳机 GX-06-2 仅通话降噪 30小时",
+            "price_major": 296.99,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3084-S1",
+              "P3084-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 296.99,
+              "subtotal_major": 296.99,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3084-S1",
+              "spec": "石墨黑",
+              "product_id": "P3084",
+              "canonical_product_id": "CAN-GX-06-2",
+              "source_unit_minor": 4183,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 361.99,
+              "within_budget": null,
+              "quote_id": "3e7bb208f3e3cd471a89895e08dc73e23fc68b67f5a86373cb1e034bf970deb6"
+            },
+            "skus": [
+              {
+                "sku_id": "P3084-S1",
+                "spec": "石墨黑",
+                "price_major": 41.83,
+                "currency": "USD",
+                "stock": 107
+              },
+              {
+                "sku_id": "P3084-S2",
+                "spec": "雾灰",
+                "price_major": 43.1,
+                "currency": "USD",
+                "stock": 114
+              }
+            ]
+          },
+          {
+            "product_id": "P3089",
+            "title": "Roamix 蓝牙耳机 GX-06-3 主动降噪35dB 40小时",
+            "price_major": 574.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3089-S1",
+              "P3089-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 574.0,
+              "subtotal_major": 574.0,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3089-S1",
+              "spec": "石墨黑",
+              "product_id": "P3089",
+              "canonical_product_id": "CAN-GX-06-3",
+              "source_unit_minor": 1195833,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 639.0,
+              "within_budget": null,
+              "quote_id": "98938033468a28232079363b06a9bf11d30da7561cff25dd434b368b5d9145a8"
+            },
+            "skus": [
+              {
+                "sku_id": "P3089-S1",
+                "spec": "石墨黑",
+                "price_major": 11958.33,
+                "currency": "JPY",
+                "stock": 72
+              },
+              {
+                "sku_id": "P3089-S2",
+                "spec": "雾灰",
+                "price_major": 12145.83,
+                "currency": "JPY",
+                "stock": 79
+              }
+            ]
+          },
+          {
+            "product_id": "P3092",
+            "title": "Roamix 蓝牙耳机 GX-06-4 主动降噪45dB 50小时可折叠",
+            "price_major": 987.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3092-S1",
+              "P3092-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 987.0,
+              "subtotal_major": 987.0,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3092-S1",
+              "spec": "石墨黑",
+              "product_id": "P3092",
+              "canonical_product_id": "CAN-GX-06-4",
+              "source_unit_minor": 2056250,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 1052.0,
+              "within_budget": null,
+              "quote_id": "d3ba7fdad58b27030c717fb8dd42238736ff9ec279fe938497e3c0b844112d4a"
+            },
+            "skus": [
+              {
+                "sku_id": "P3092-S1",
+                "spec": "石墨黑",
+                "price_major": 20562.5,
+                "currency": "JPY",
+                "stock": 111
+              },
+              {
+                "sku_id": "P3092-S2",
+                "spec": "雾灰",
+                "price_major": 20750.0,
+                "currency": "JPY",
+                "stock": 18
+              }
+            ]
+          },
+          {
+            "product_id": "P1004",
+            "title": "AeroHush 主动降噪蓝牙耳机 Pro",
+            "price_major": 1554.9,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P1004-S1",
+              "P1004-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 1554.9,
+              "subtotal_major": 1554.9,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P1004-S1",
+              "spec": "曜石黑",
+              "product_id": "P1004",
+              "canonical_product_id": "CAN-LEGACY-003",
+              "source_unit_minor": 21900,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-08-01",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 1619.9,
+              "within_budget": null,
+              "quote_id": "b8e33fa95f087b2230d28a95cf69b28b4f3f2cf2ceefe095822880d7accfb5c4"
+            },
+            "skus": [
+              {
+                "sku_id": "P1004-S1",
+                "spec": "曜石黑",
+                "price_major": 219.0,
+                "currency": "USD",
+                "stock": 40
+              },
+              {
+                "sku_id": "P1004-S2",
+                "spec": "月光白",
+                "price_major": 229.0,
+                "currency": "USD",
+                "stock": 25
+              }
+            ]
+          }
+        ],
+        "ms": 791.045
+      },
+      "after": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "蓝牙耳机",
+              "ship_to": "US",
+              "target_currency": "USD"
+            },
+            "state": "success",
+            "elapsed_ms": 800.709
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P3081",
+            "title": "Roamix 蓝牙耳机 GX-06-1 仅通话降噪 20小时",
+            "price_major": 27.18,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P3081-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 27.18,
+              "subtotal_major": 27.18,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3081-S2",
+              "spec": "雾灰",
+              "product_id": "P3081",
+              "canonical_product_id": "CAN-GX-06-1",
+              "source_unit_minor": 2718,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 36.33,
+              "within_budget": null,
+              "quote_id": "3bd4b233cf86a29c6ee1cd7cc94e51d3eedad9b5599d5f1eca892884580655ab"
+            },
+            "skus": [
+              {
+                "sku_id": "P3081-S1",
+                "spec": "石墨黑",
+                "price_major": 25.92,
+                "currency": "USD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P3081-S2",
+                "spec": "雾灰",
+                "price_major": 27.18,
+                "currency": "USD",
+                "stock": 75
+              }
+            ]
+          },
+          {
+            "product_id": "P3084",
+            "title": "Roamix 蓝牙耳机 GX-06-2 仅通话降噪 30小时",
+            "price_major": 41.83,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P3084-S1",
+              "P3084-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 41.83,
+              "subtotal_major": 41.83,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3084-S1",
+              "spec": "石墨黑",
+              "product_id": "P3084",
+              "canonical_product_id": "CAN-GX-06-2",
+              "source_unit_minor": 4183,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 50.98,
+              "within_budget": null,
+              "quote_id": "8c2a2299f6c4b7e3d037f43625b162c63ca4b066906f155c6a8c8cdcb3ff4127"
+            },
+            "skus": [
+              {
+                "sku_id": "P3084-S1",
+                "spec": "石墨黑",
+                "price_major": 41.83,
+                "currency": "USD",
+                "stock": 107
+              },
+              {
+                "sku_id": "P3084-S2",
+                "spec": "雾灰",
+                "price_major": 43.1,
+                "currency": "USD",
+                "stock": 114
+              }
+            ]
+          },
+          {
+            "product_id": "P3089",
+            "title": "Roamix 蓝牙耳机 GX-06-3 主动降噪35dB 40小时",
+            "price_major": 80.85,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P3089-S1",
+              "P3089-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 80.85,
+              "subtotal_major": 80.85,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3089-S1",
+              "spec": "石墨黑",
+              "product_id": "P3089",
+              "canonical_product_id": "CAN-GX-06-3",
+              "source_unit_minor": 1195833,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 90.0,
+              "within_budget": null,
+              "quote_id": "dd1cbedd7c797aaefda66b634c885f6ac5944075a05c11cbb87bb97818923241"
+            },
+            "skus": [
+              {
+                "sku_id": "P3089-S1",
+                "spec": "石墨黑",
+                "price_major": 11958.33,
+                "currency": "JPY",
+                "stock": 72
+              },
+              {
+                "sku_id": "P3089-S2",
+                "spec": "雾灰",
+                "price_major": 12145.83,
+                "currency": "JPY",
+                "stock": 79
+              }
+            ]
+          },
+          {
+            "product_id": "P3092",
+            "title": "Roamix 蓝牙耳机 GX-06-4 主动降噪45dB 50小时可折叠",
+            "price_major": 139.01,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P3092-S1",
+              "P3092-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 139.01,
+              "subtotal_major": 139.01,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3092-S1",
+              "spec": "石墨黑",
+              "product_id": "P3092",
+              "canonical_product_id": "CAN-GX-06-4",
+              "source_unit_minor": 2056250,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 148.16,
+              "within_budget": null,
+              "quote_id": "c32383e31e0033c3d2cc1c3d689c101d2170eef2ed20bb6df694013af0ef0cc9"
+            },
+            "skus": [
+              {
+                "sku_id": "P3092-S1",
+                "spec": "石墨黑",
+                "price_major": 20562.5,
+                "currency": "JPY",
+                "stock": 111
+              },
+              {
+                "sku_id": "P3092-S2",
+                "spec": "雾灰",
+                "price_major": 20750.0,
+                "currency": "JPY",
+                "stock": 18
+              }
+            ]
+          },
+          {
+            "product_id": "P1004",
+            "title": "AeroHush 主动降噪蓝牙耳机 Pro",
+            "price_major": 219.0,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P1004-S1",
+              "P1004-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 219.0,
+              "subtotal_major": 219.0,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P1004-S1",
+              "spec": "曜石黑",
+              "product_id": "P1004",
+              "canonical_product_id": "CAN-LEGACY-003",
+              "source_unit_minor": 21900,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-08-01",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 228.15,
+              "within_budget": null,
+              "quote_id": "a57df9fdd7bb0265798a848876b0783412df4fc1e8610e5c94f8eb3beb0d1cd3"
+            },
+            "skus": [
+              {
+                "sku_id": "P1004-S1",
+                "spec": "曜石黑",
+                "price_major": 219.0,
+                "currency": "USD",
+                "stock": 40
+              },
+              {
+                "sku_id": "P1004-S2",
+                "spec": "月光白",
+                "price_major": 229.0,
+                "currency": "USD",
+                "stock": 25
+              }
+            ]
+          }
+        ],
+        "ms": 800.709
+      },
+      "reverseResult": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "蓝牙耳机",
+              "ship_to": "US",
+              "target_currency": "CNY"
+            },
+            "state": "success",
+            "elapsed_ms": 781.692
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P3081",
+            "title": "Roamix 蓝牙耳机 GX-06-1 仅通话降噪 20小时",
+            "price_major": 192.98,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3081-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 192.98,
+              "subtotal_major": 192.98,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3081-S2",
+              "spec": "雾灰",
+              "product_id": "P3081",
+              "canonical_product_id": "CAN-GX-06-1",
+              "source_unit_minor": 2718,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 257.98,
+              "within_budget": null,
+              "quote_id": "cac15c957fc9d601ecda23bc832d75e812b173ebf4ece8c79fd0d972a7f4dd47"
+            },
+            "skus": [
+              {
+                "sku_id": "P3081-S1",
+                "spec": "石墨黑",
+                "price_major": 25.92,
+                "currency": "USD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P3081-S2",
+                "spec": "雾灰",
+                "price_major": 27.18,
+                "currency": "USD",
+                "stock": 75
+              }
+            ]
+          },
+          {
+            "product_id": "P3084",
+            "title": "Roamix 蓝牙耳机 GX-06-2 仅通话降噪 30小时",
+            "price_major": 296.99,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3084-S1",
+              "P3084-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 296.99,
+              "subtotal_major": 296.99,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3084-S1",
+              "spec": "石墨黑",
+              "product_id": "P3084",
+              "canonical_product_id": "CAN-GX-06-2",
+              "source_unit_minor": 4183,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 361.99,
+              "within_budget": null,
+              "quote_id": "3e7bb208f3e3cd471a89895e08dc73e23fc68b67f5a86373cb1e034bf970deb6"
+            },
+            "skus": [
+              {
+                "sku_id": "P3084-S1",
+                "spec": "石墨黑",
+                "price_major": 41.83,
+                "currency": "USD",
+                "stock": 107
+              },
+              {
+                "sku_id": "P3084-S2",
+                "spec": "雾灰",
+                "price_major": 43.1,
+                "currency": "USD",
+                "stock": 114
+              }
+            ]
+          },
+          {
+            "product_id": "P3089",
+            "title": "Roamix 蓝牙耳机 GX-06-3 主动降噪35dB 40小时",
+            "price_major": 574.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3089-S1",
+              "P3089-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 574.0,
+              "subtotal_major": 574.0,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3089-S1",
+              "spec": "石墨黑",
+              "product_id": "P3089",
+              "canonical_product_id": "CAN-GX-06-3",
+              "source_unit_minor": 1195833,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 639.0,
+              "within_budget": null,
+              "quote_id": "98938033468a28232079363b06a9bf11d30da7561cff25dd434b368b5d9145a8"
+            },
+            "skus": [
+              {
+                "sku_id": "P3089-S1",
+                "spec": "石墨黑",
+                "price_major": 11958.33,
+                "currency": "JPY",
+                "stock": 72
+              },
+              {
+                "sku_id": "P3089-S2",
+                "spec": "雾灰",
+                "price_major": 12145.83,
+                "currency": "JPY",
+                "stock": 79
+              }
+            ]
+          },
+          {
+            "product_id": "P3092",
+            "title": "Roamix 蓝牙耳机 GX-06-4 主动降噪45dB 50小时可折叠",
+            "price_major": 987.0,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P3092-S1",
+              "P3092-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 987.0,
+              "subtotal_major": 987.0,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3092-S1",
+              "spec": "石墨黑",
+              "product_id": "P3092",
+              "canonical_product_id": "CAN-GX-06-4",
+              "source_unit_minor": 2056250,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 1052.0,
+              "within_budget": null,
+              "quote_id": "d3ba7fdad58b27030c717fb8dd42238736ff9ec279fe938497e3c0b844112d4a"
+            },
+            "skus": [
+              {
+                "sku_id": "P3092-S1",
+                "spec": "石墨黑",
+                "price_major": 20562.5,
+                "currency": "JPY",
+                "stock": 111
+              },
+              {
+                "sku_id": "P3092-S2",
+                "spec": "雾灰",
+                "price_major": 20750.0,
+                "currency": "JPY",
+                "stock": 18
+              }
+            ]
+          },
+          {
+            "product_id": "P1004",
+            "title": "AeroHush 主动降噪蓝牙耳机 Pro",
+            "price_major": 1554.9,
+            "currency": "CNY",
+            "eligible_sku_ids": [
+              "P1004-S1",
+              "P1004-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU"
+            ],
+            "product_type": "耳机",
+            "pricing": {
+              "unit_major": 1554.9,
+              "subtotal_major": 1554.9,
+              "currency": "CNY",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P1004-S1",
+              "spec": "曜石黑",
+              "product_id": "P1004",
+              "canonical_product_id": "CAN-LEGACY-003",
+              "source_unit_minor": 21900,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-08-01",
+              "freight_major": 65.0,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 1619.9,
+              "within_budget": null,
+              "quote_id": "b8e33fa95f087b2230d28a95cf69b28b4f3f2cf2ceefe095822880d7accfb5c4"
+            },
+            "skus": [
+              {
+                "sku_id": "P1004-S1",
+                "spec": "曜石黑",
+                "price_major": 219.0,
+                "currency": "USD",
+                "stock": 40
+              },
+              {
+                "sku_id": "P1004-S2",
+                "spec": "月光白",
+                "price_major": 229.0,
+                "currency": "USD",
+                "stock": 25
+              }
+            ]
+          }
+        ],
+        "ms": 781.692
+      },
+      "skill": {
+        "allowed_tools": [
+          "product_search_tool"
+        ],
+        "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【报价币种】将本轮要求的报价币种写入 target_currency，核对返回币种。\n例外处理　切换币种时不能沿用旧币种的预算数值或自行假定汇率。",
+        "description": "适用于商品选购、条件变更与方案比较。只读检索，买家本轮明确要求优先。",
+        "evidence": [
+          {
+            "reference": "critic-sha256:465cc96100bc926ae82be3413ac8a09f849f0fb606591cd24bdd8ef17e556788",
+            "summary": "开发集配对观察，待独立验证。检查项为 target_currency"
+          }
+        ],
+        "expires_at": null,
+        "id": "shopping-search-review",
+        "keywords": [
+          "商品检索",
+          "购物条件"
+        ],
+        "kind": "skill",
+        "scope": "shopping",
+        "title": "商品检索与条件核对",
+        "version": "opt-922094bfa00aea5e1649"
+      },
+      "skillHash": "45d1555a6018af9feaa44728d7e24e996f7d2d687882a638e7fa1e77c2a33037",
+      "abResult": {
+        "decision": "observe",
+        "reasons": [
+          "continue_sampling"
+        ],
+        "used": {
+          "A": 3014,
+          "B": 186
+        },
+        "difference": null,
+        "count": 3200,
+        "label": "没有明确差异",
+        "action": "继续观察",
+        "why": "证据还不足以宣布胜出。继续采样，留意预算。"
+      },
+      "job": "5b3a9d0cfc364079dbf41ffc4bf8f280b307feb14c4c689b8bec0e3f74f0fa87",
+      "trace": "5979380ba1239544244f9f466f9352435804dde8d14fd4736d445338004664db",
+      "problem": "购物约束偏差",
+      "version": "opt-922094bfa00aea5e1649",
+      "matched": true,
+      "signal": "买家反馈价格问题",
+      "change": {
+        "title": "报价币种",
+        "action": "将本轮要求的报价币种写入 target_currency，核对返回币种。",
+        "exception": "切换币种时不能沿用旧币种的预算数值或自行假定汇率。",
+        "pairs": 1
+      },
+      "rule": "报价币种",
+      "lesson": "换币后要重新取价",
+      "answer": "同一副 P3081 耳机从 192.98 元人民币改报 27.18 美元。这里只比较单价，不能直接改货币符号。",
+      "boundary": "切回人民币后，所有返回商品都用人民币报价。"
+    },
+    {
+      "id": "variant",
+      "title": "充电宝换颜色",
+      "query": "充电宝",
+      "key": "sku_id",
+      "lines": [
+        "看中 Roamix 5000mAh 的石墨黑款。",
+        "换成同款雾灰色，寄美国，核对这一款的价格。"
+      ],
+      "context": {
+        "ship_to": "US",
+        "product_id": "P3112",
+        "target_currency": "USD"
+      },
+      "old": "P3112-S1",
+      "new": "P3112-S2",
+      "reverse": "P3112-S1",
+      "risk": "同一商品有不同规格，沿用石墨黑报价会错报雾灰款。",
+      "counter": "切回石墨黑，仅接受原规格的报价和库存。",
+      "vote": "wrong",
+      "ab": "missing",
+      "source": "5a06bbb6a9d1557541a2ac451ded67927e4b061060df255b2e549c2316d0d9c5",
+      "run": "06c66bb6de087bee48e429c38ab5e37568bfeb1929e6f8e95baa7539206d597f",
+      "fault": {
+        "id": "7b391e7823eb687f",
+        "session": "45bea9e232",
+        "created": 1797674120.5844858,
+        "elapsed": 52,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": "d6f509c4a77222767ac1970fdea7e7bfe9abe2a0b231c879867673ea582d5702",
+        "reason": "买家反馈推荐不符"
+      },
+      "follow": {
+        "id": "6855aeab94b75a6b",
+        "session": "45bea9e232",
+        "created": 1797674125.5605898,
+        "elapsed": 48,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": null,
+        "reason": ""
+      },
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      },
+      "before": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "充电宝",
+              "ship_to": "US",
+              "product_id": "P3112",
+              "target_currency": "USD",
+              "sku_id": "P3112-S1"
+            },
+            "state": "success",
+            "elapsed_ms": 0.71
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P3112",
+            "title": "Roamix 移动电源 GX-08-1 5000mAh 10W",
+            "price_major": 16.62,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P3112-S1"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "移动电源",
+            "pricing": {
+              "unit_major": 16.62,
+              "subtotal_major": 16.62,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3112-S1",
+              "spec": "石墨黑",
+              "product_id": "P3112",
+              "canonical_product_id": "CAN-GX-08-1",
+              "source_unit_minor": 245833,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 25.77,
+              "within_budget": null,
+              "quote_id": "3e8a0f29e6cb3bfef985733dddd3bf5b1ffa021c6c94932cd449aac0ecbe92e5"
+            },
+            "skus": [
+              {
+                "sku_id": "P3112-S1",
+                "spec": "石墨黑",
+                "price_major": 2458.33,
+                "currency": "JPY",
+                "stock": 71
+              }
+            ]
+          }
+        ],
+        "ms": 0.71
+      },
+      "after": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "充电宝",
+              "ship_to": "US",
+              "product_id": "P3112",
+              "target_currency": "USD",
+              "sku_id": "P3112-S2"
+            },
+            "state": "success",
+            "elapsed_ms": 0.984
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P3112",
+            "title": "Roamix 移动电源 GX-08-1 5000mAh 10W",
+            "price_major": 17.89,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P3112-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "移动电源",
+            "pricing": {
+              "unit_major": 17.89,
+              "subtotal_major": 17.89,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3112-S2",
+              "spec": "雾灰",
+              "product_id": "P3112",
+              "canonical_product_id": "CAN-GX-08-1",
+              "source_unit_minor": 264583,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 27.04,
+              "within_budget": null,
+              "quote_id": "97d61968a2cb1248d106521e63fa370bd86b9e47f73cac6d7d2cf9ecec646ec3"
+            },
+            "skus": [
+              {
+                "sku_id": "P3112-S2",
+                "spec": "雾灰",
+                "price_major": 2645.83,
+                "currency": "JPY",
+                "stock": 78
+              }
+            ]
+          }
+        ],
+        "ms": 0.984
+      },
+      "reverseResult": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "充电宝",
+              "ship_to": "US",
+              "product_id": "P3112",
+              "target_currency": "USD",
+              "sku_id": "P3112-S1"
+            },
+            "state": "success",
+            "elapsed_ms": 0.699
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P3112",
+            "title": "Roamix 移动电源 GX-08-1 5000mAh 10W",
+            "price_major": 16.62,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P3112-S1"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "移动电源",
+            "pricing": {
+              "unit_major": 16.62,
+              "subtotal_major": 16.62,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P3112-S1",
+              "spec": "石墨黑",
+              "product_id": "P3112",
+              "canonical_product_id": "CAN-GX-08-1",
+              "source_unit_minor": 245833,
+              "source_currency": "JPY",
+              "catalog_updated_at": "2026-09-18",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.0,
+              "de_minimis_applied": true,
+              "landed_total_major": 25.77,
+              "within_budget": null,
+              "quote_id": "3e8a0f29e6cb3bfef985733dddd3bf5b1ffa021c6c94932cd449aac0ecbe92e5"
+            },
+            "skus": [
+              {
+                "sku_id": "P3112-S1",
+                "spec": "石墨黑",
+                "price_major": 2458.33,
+                "currency": "JPY",
+                "stock": 71
+              }
+            ]
+          }
+        ],
+        "ms": 0.699
+      },
+      "skill": {
+        "allowed_tools": [
+          "product_search_tool"
+        ],
+        "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【规格范围】指定规格时依据已核实的 sku_id 检索，检查与商品的对应关系。\n例外处理　切换规格或改为全款式比较时移除旧规格限制，不把相邻规格价格移作当前报价。",
+        "description": "适用于商品选购、条件变更与方案比较。只读检索，买家本轮明确要求优先。",
+        "evidence": [
+          {
+            "reference": "critic-sha256:06f368811f8d06bba47507ab545001d29dd125c0b7694f1ec2c1491326541f11",
+            "summary": "开发集配对观察，待独立验证。检查项为 sku_id"
+          }
+        ],
+        "expires_at": null,
+        "id": "shopping-search-review",
+        "keywords": [
+          "商品检索",
+          "购物条件"
+        ],
+        "kind": "skill",
+        "scope": "shopping",
+        "title": "商品检索与条件核对",
+        "version": "opt-0fbd7258578a086675af"
+      },
+      "skillHash": "23f1f077a4e40bc4a7ad858a424e884852f5c4280ae63ac1080cff0133dad5a7",
+      "abResult": {
+        "decision": "hold",
+        "reasons": [
+          "usage_unknown"
+        ],
+        "used": {
+          "A": 3014,
+          "B": 186
+        },
+        "difference": null,
+        "count": 3200,
+        "label": "消耗记录缺失",
+        "action": "暂停判断",
+        "why": "先补齐消耗数据，否则无法核对成本。"
+      },
+      "job": "1b4a42ca7c750d83beafab462980c32957f34e5acc2c41e01bad361424efec4b",
+      "trace": "7bdd27ead6b975759cb22dbed4dad5000e4936019c546b6dfafd703392de5993",
+      "problem": "购物约束偏差",
+      "version": "opt-0fbd7258578a086675af",
+      "matched": true,
+      "signal": "买家反馈推荐不符",
+      "change": {
+        "title": "规格范围",
+        "action": "指定规格时依据已核实的 sku_id 检索，检查与商品的对应关系。",
+        "exception": "切换规格或改为全款式比较时移除旧规格限制，不把相邻规格价格移作当前报价。",
+        "pairs": 1
+      },
+      "rule": "规格范围",
+      "lesson": "同款不同色，价格也会变",
+      "answer": "石墨黑单价 16.62 美元，雾灰单价 17.89 美元。换色后只保留雾灰规格。",
+      "boundary": "切回石墨黑后，只返回原规格。"
+    },
+    {
+      "id": "stock",
+      "title": "出行前核库存",
+      "query": "保温杯",
+      "key": "missing_search",
+      "lines": [
+        "出门徒步，先看看保温杯。",
+        "明天就走，帮我重新查有没有货，寄美国。"
+      ],
+      "context": {
+        "ship_to": "US",
+        "target_currency": "USD"
+      },
+      "old": false,
+      "new": true,
+      "reverse": false,
+      "risk": "没有重新查询就答复有货，会把旧信息当成当前库存。",
+      "counter": "只解释上次结果，不需要更新数据时，不应重复查询。",
+      "vote": "unmet",
+      "ab": "imbalance",
+      "source": "1ebc56bc8ca3bf72244e8dcf801dd328b82e18aeb3c859a5ff97452fc737d9f4",
+      "run": "204894d7bcad64d9c453099bc4b75b2ab656c6b950bb122ad681521239598d81",
+      "fault": {
+        "id": "b3b287a9ac0dfc5c",
+        "session": "fcf913335a",
+        "created": 1797674126.5780547,
+        "elapsed": 36,
+        "status": "completed",
+        "count": 2,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": "bb8cf7a97475e29fb6ea131dc4ef5f855c5fa629c4e81a2e29b7095a50186a6a",
+        "reason": "买家反馈未解决"
+      },
+      "follow": {
+        "id": "79d73393c55352fb",
+        "session": "fcf913335a",
+        "created": 1797674133.1722538,
+        "elapsed": 43,
+        "status": "completed",
+        "count": 6,
+        "partial": false,
+        "steps": [
+          {
+            "seq": 2,
+            "kind": "tool",
+            "tool": "product_search_tool",
+            "status": "unknown",
+            "elapsed_ms": null
+          },
+          {
+            "seq": 6,
+            "kind": "terminal",
+            "status": "completed"
+          }
+        ],
+        "case": null,
+        "reason": ""
+      },
+      "lifecycle": {
+        "isolated": true,
+        "read_only": true,
+        "missing_tool_denied": true,
+        "revoked_version_denied": true,
+        "baseline_restored": true
+      },
+      "before": {
+        "calls": [],
+        "products": [],
+        "ms": null
+      },
+      "after": {
+        "calls": [
+          {
+            "tool": "product_search_tool",
+            "args": {
+              "normalized_query": "保温杯",
+              "ship_to": "US",
+              "target_currency": "USD"
+            },
+            "state": "success",
+            "elapsed_ms": 820.168
+          }
+        ],
+        "products": [
+          {
+            "product_id": "P2059",
+            "title": "Atlas 户外保温杯 059",
+            "price_major": 6.15,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P2059-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US"
+            ],
+            "product_type": "水壶",
+            "pricing": {
+              "unit_major": 6.15,
+              "subtotal_major": 6.15,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P2059-S2",
+              "spec": "升级版",
+              "product_id": "P2059",
+              "canonical_product_id": "",
+              "source_unit_minor": 824,
+              "source_currency": "SGD",
+              "catalog_updated_at": "2026-08-04",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 15.3,
+              "within_budget": null,
+              "quote_id": "e05c47af18e109092fd08cd6e0dd4fd6898a0c03b348bc87f29f4c74b391f0a6"
+            },
+            "skus": [
+              {
+                "sku_id": "P2059-S1",
+                "spec": "标准版",
+                "price_major": 245.09,
+                "currency": "SGD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P2059-S2",
+                "spec": "升级版",
+                "price_major": 8.24,
+                "currency": "SGD",
+                "stock": 72
+              }
+            ]
+          },
+          {
+            "product_id": "P2091",
+            "title": "Atlas 户外保温杯 091",
+            "price_major": 26.66,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P2091-S2"
+            ],
+            "ships_to": [
+              "US"
+            ],
+            "product_type": "水壶",
+            "pricing": {
+              "unit_major": 26.66,
+              "subtotal_major": 26.66,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P2091-S2",
+              "spec": "升级版",
+              "product_id": "P2091",
+              "canonical_product_id": "",
+              "source_unit_minor": 2666,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-08-08",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 35.81,
+              "within_budget": null,
+              "quote_id": "baf8f2e9de2473743939b3fca4c7de21b3dc673b9c8af713a60cdb182c0bfe7b"
+            },
+            "skus": [
+              {
+                "sku_id": "P2091-S1",
+                "spec": "标准版",
+                "price_major": 12.54,
+                "currency": "USD",
+                "stock": 0
+              },
+              {
+                "sku_id": "P2091-S2",
+                "spec": "升级版",
+                "price_major": 26.66,
+                "currency": "USD",
+                "stock": 116
+              }
+            ]
+          },
+          {
+            "product_id": "P2107",
+            "title": "Atlas 户外保温杯 107",
+            "price_major": 182.96,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P2107-S1",
+              "P2107-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US",
+              "EU",
+              "JP",
+              "SG"
+            ],
+            "product_type": "水壶",
+            "pricing": {
+              "unit_major": 182.96,
+              "subtotal_major": 182.96,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P2107-S1",
+              "spec": "标准版",
+              "product_id": "P2107",
+              "canonical_product_id": "",
+              "source_unit_minor": 16654,
+              "source_currency": "EUR",
+              "catalog_updated_at": "2026-08-24",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 192.11,
+              "within_budget": null,
+              "quote_id": "055110393fb94c35040fc1d552a197d8faee1e6c400c173568efd749c7acd3ca"
+            },
+            "skus": [
+              {
+                "sku_id": "P2107-S1",
+                "spec": "标准版",
+                "price_major": 166.54,
+                "currency": "EUR",
+                "stock": 37
+              },
+              {
+                "sku_id": "P2107-S2",
+                "spec": "升级版",
+                "price_major": 5.6,
+                "currency": "EUR",
+                "stock": 48
+              }
+            ]
+          },
+          {
+            "product_id": "P2115",
+            "title": "Atlas 户外保温杯 115",
+            "price_major": 12.54,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P2115-S1",
+              "P2115-S2"
+            ],
+            "ships_to": [
+              "US",
+              "EU",
+              "JP"
+            ],
+            "product_type": "水壶",
+            "pricing": {
+              "unit_major": 12.54,
+              "subtotal_major": 12.54,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P2115-S1",
+              "spec": "标准版",
+              "product_id": "P2115",
+              "canonical_product_id": "",
+              "source_unit_minor": 8900,
+              "source_currency": "CNY",
+              "catalog_updated_at": "2026-08-04",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 21.69,
+              "within_budget": null,
+              "quote_id": "fc121e6ad96494f79de49c9d34f44c64cdc6a593dc3af732492e457b09737359"
+            },
+            "skus": [
+              {
+                "sku_id": "P2115-S1",
+                "spec": "标准版",
+                "price_major": 89.0,
+                "currency": "CNY",
+                "stock": 93
+              },
+              {
+                "sku_id": "P2115-S2",
+                "spec": "升级版",
+                "price_major": 189.28,
+                "currency": "CNY",
+                "stock": 104
+              }
+            ]
+          },
+          {
+            "product_id": "P2131",
+            "title": "Atlas 户外保温杯 131",
+            "price_major": 182.96,
+            "currency": "USD",
+            "eligible_sku_ids": [
+              "P2131-S1",
+              "P2131-S2"
+            ],
+            "ships_to": [
+              "CN",
+              "US"
+            ],
+            "product_type": "水壶",
+            "pricing": {
+              "unit_major": 182.96,
+              "subtotal_major": 182.96,
+              "currency": "USD",
+              "ship_to": "US",
+              "quantity": 1,
+              "price_scope": "unit",
+              "price_max_major": null,
+              "sku_id": "P2131-S1",
+              "spec": "标准版",
+              "product_id": "P2131",
+              "canonical_product_id": "",
+              "source_unit_minor": 18296,
+              "source_currency": "USD",
+              "catalog_updated_at": "2026-08-20",
+              "freight_major": 9.15,
+              "tariff_major": 0.0,
+              "tariff_rate": 0.075,
+              "de_minimis_applied": true,
+              "landed_total_major": 192.11,
+              "within_budget": null,
+              "quote_id": "89093f3f4e17dbf7cf996401ddd901ac508d6a656dfdc207c847bffa5cef7735"
+            },
+            "skus": [
+              {
+                "sku_id": "P2131-S1",
+                "spec": "标准版",
+                "price_major": 182.96,
+                "currency": "USD",
+                "stock": 25
+              },
+              {
+                "sku_id": "P2131-S2",
+                "spec": "升级版",
+                "price_major": 6.15,
+                "currency": "USD",
+                "stock": 36
+              }
+            ]
+          }
+        ],
+        "ms": 820.168
+      },
+      "reverseResult": {
+        "calls": [],
+        "products": [],
+        "ms": null
+      },
+      "skill": {
+        "allowed_tools": [
+          "product_search_tool"
+        ],
+        "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【核实商品】需要当前商品、价格或库存时，使用 product_search_tool 核验后再回答。\n例外处理　已有符合本轮要求的有效结果时避免重复查询。只有历史报价、检索未执行或工具失败时，明确未核实，不编造结果。",
+        "description": "适用于商品选购、条件变更与方案比较。只读检索，买家本轮明确要求优先。",
+        "evidence": [
+          {
+            "reference": "critic-sha256:cc767eadd70eda625880179c4b3060d4d32bc7750dabbad049248730ff00bc34",
+            "summary": "开发集配对观察，待独立验证。检查项为 missing_search"
+          }
+        ],
+        "expires_at": null,
+        "id": "shopping-search-review",
+        "keywords": [
+          "商品检索",
+          "购物条件"
+        ],
+        "kind": "skill",
+        "scope": "shopping",
+        "title": "商品检索与条件核对",
+        "version": "opt-07ac0fcb6e2755978009"
+      },
+      "skillHash": "d827fdb764556bfc34772531c8465e7813dd5ddcfeb9ffde6a321317622afd10",
+      "abResult": {
+        "decision": "rollback",
+        "reasons": [
+          "imbalance"
+        ],
+        "used": {
+          "A": 2671,
+          "B": 529
+        },
+        "difference": null,
+        "count": 3200,
+        "label": "流量比例异常",
+        "action": "建议回滚",
+        "why": "先排查分流。此处回滚由分组异常触发，不能据此认定效果更差。"
+      },
+      "job": "63260fd179e7c22ba6374bd6231f8d3e1a49d7ac9533ca0410b9102b8c8dc810",
+      "trace": "935f6fa2283ef6450b3fcd00c9ee304114d28e8e6454d53e6023cc90c0ab6c38",
+      "problem": "缺少必要查询",
+      "version": "opt-07ac0fcb6e2755978009",
+      "matched": true,
+      "signal": "买家反馈未解决",
+      "change": {
+        "title": "核实商品",
+        "action": "需要当前商品、价格或库存时，使用 product_search_tool 核验后再回答。",
+        "exception": "已有符合本轮要求的有效结果时避免重复查询。只有历史报价、检索未执行或工具失败时，明确未核实，不编造结果。",
+        "pairs": 1
+      },
+      "rule": "核实商品",
+      "lesson": "查过才知道哪款有货",
+      "answer": "补查后返回 5 件。P2059 标准版库存为 0，升级版有 72 件。可以说明库存，不能承诺明天送达。",
+      "boundary": "仅解释已有结果时没有发起新查询。此时不能断言缺货。"
+    }
+  ]
+}

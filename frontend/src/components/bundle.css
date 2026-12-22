@@ -1,0 +1,40 @@
+.bundle-button,.bundle-editor button {
+  background:#e5f3ec; color:#145846; border:0; border-radius:12px;
+  padding:8px 12px; font-size:14px; cursor:pointer;
+}
+.bundle-button { margin:5px 0; align-self:flex-start; }
+.bundle-editor {
+  background:#fffdf8; color:#223e38; border:0; border-radius:22px;
+  width:min(640px,94vw); max-height:90dvh; padding:0 18px;
+  overflow-wrap:anywhere; font:inherit; font-size:14px; margin:auto;
+}
+.bundle-editor::backdrop { background:#0c292772; }
+.bundle-editor header,.bundle-editor footer,.bundle-editor .bundle-line {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+}
+.bundle-editor header,.bundle-editor footer {
+  position:sticky; background:#fffdf8; padding:14px 0; justify-content:space-between; z-index:1;
+}
+.bundle-editor header { top:0; font-size:18px; }
+.bundle-editor footer { bottom:0; }
+.bundle-editor section { background:white; border:1px solid #d6e5de; border-radius:16px; margin:12px 0; padding:12px; }
+.bundle-editor fieldset { min-width:0; padding:0; border:0; margin:0; }
+.bundle-editor input,.bundle-editor select {
+  max-width:100%; padding:7px; border-radius:7px; border:1px solid #b7cec3; background:white; color:inherit;
+}
+.bundle-editor input[type=number] { width:8em; }
+.bundle-editor section input[type=number] { width:6em; }
+.bundle-editor section select { display:block; width:100%; margin:9px 0; }
+.bundle-editor .bundle-option { border-top:1px solid #d6e5de; padding-top:10px; margin-top:10px; }
+.bundle-editor .bundle-line { margin:8px 0; }
+.bundle-editor button[type=submit],.bundle-editor button[aria-pressed=true] { background:#165746; color:white; }
+.bundle-editor button:disabled { opacity:.5; cursor:default; }
+.bundle-editor [role=alert] { color:#943313; }
+.bundle-editor .bundle-reasons { color:#30594b; line-height:1.5; margin:6px 0; }
+.bundle-editor .bundle-option button { min-height:40px; max-width:100%; white-space:normal; }
+@media (max-width:520px) {
+  .bundle-editor .bundle-option .bundle-line {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr)); gap:6px;
+  }
+  .bundle-editor .bundle-option button { min-height:44px; padding:6px; }
+}

@@ -1,0 +1,63 @@
+.business-cases{max-width:1120px;line-height:1.6;overflow-wrap:anywhere}
+.business-cases .bc-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.bc-totals>div,.business-cases article{background:white;border:1px solid #dce5ed;padding:18px;border-radius:14px;margin-bottom:10px}
+.bc-totals strong{display:block;font-size:24px;color:#3154cb}
+.business-cases article header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.business-cases small{color:#586986}
+.business-cases article header span{color:#345796;font-size:12px;font-weight:600;background:#eef4ff;border-radius:6px;padding:3px 9px}
+.business-cases article>small{display:block;margin:4px 0 12px}
+.business-cases details{margin-top:16px;border-top:1px solid #e8eef7;padding-top:12px}
+.business-cases summary{cursor:pointer;color:#344b71;font-size:14px;font-weight:600;padding:3px 0}
+.business-cases summary::marker{color:#637ba7;font-size:12px}
+.business-cases summary:hover{color:var(--rs-blue,#2854ed)}
+.bc-tests{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.75;color:#425570}
+.bc-tests li::marker{color:#8296bd}
+.bc-tests li+li{margin-top:6px}
+.business-cases details p{margin-top:8px;color:#526481;font-size:13px}
+.business-cases .bc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.business-cases .bc-actions button,.business-cases>button:not(.rs-primary){
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:38px;padding:7px 14px;border:1px solid #d8e1f0;border-radius:9px;
+  font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap;
+  color:#425572;background:#fff;cursor:pointer;
+}
+.business-cases .bc-actions svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.business-cases .bc-actions button:first-child{color:#234cc9;border-color:#d6e2ff;background:#edf3ff}
+.business-cases .bc-actions button:enabled:hover,.business-cases>button:not(.rs-primary):enabled:hover{background:#e2ebff;color:#1d45be;border-color:#a6bcf9}
+.business-cases .bc-actions button[aria-expanded=true],.business-cases .bc-actions button[type=submit]{background:var(--rs-blue,#2854ed);color:white;border-color:transparent}
+.business-cases .bc-actions button:is([aria-expanded=true],[type=submit]):enabled:hover{background:#1742cd;color:white}
+.business-cases button:disabled{opacity:.55;cursor:not-allowed}
+.business-cases>button:not(.rs-primary){margin:6px 10px 0 0}
+.business-cases>.rs-primary{margin-bottom:14px}
+.business-cases .case-action{margin:14px 0 0;padding:16px;border-radius:10px;background:#f5f8ff}
+.business-cases .case-action p:first-child{margin:0;color:#1d3153;font-weight:600;font-size:14px}
+.business-cases .case-action label{display:block;margin-top:10px;color:#50617e;font-size:13px}
+.business-cases .case-action input{display:block;margin:10px 0 0;max-width:100%}
+@media(max-width:540px){
+  .business-cases article{padding:14px}
+  .business-cases .bc-actions{gap:8px}
+  .business-cases .bc-actions button{flex:1 1 auto;padding-inline:10px;min-height:42px}
+}
+
+.business-cases .bc-analysis{margin:16px 0 18px;color:#213655;line-height:1.65;font-size:14px}
+.bc-stage,.bc-observations,.bc-checks h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bc-stage b{color:#2446ba;background:#eaf0ff;border-radius:6px;padding:3px 9px}
+.bc-stage span{font-weight:600}
+.bc-observations{padding:0;margin:12px 0;list-style:none;color:#445877}
+.bc-observations li{background:#f4f7fb;border-radius:6px;padding:4px 9px}
+.bc-findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}
+.bc-findings>div{padding:14px 16px;background:#f6f8fc;border-radius:10px}
+.bc-findings>div+div{background:#eff8f6}
+.bc-analysis h3{margin:0;font-size:15px}
+.bc-findings ol{margin:6px 0 0;padding-left:20px}
+.bc-findings li+li{margin-top:8px}
+.bc-checks{margin-top:16px}
+.bc-checks h3 span{font-size:13px;font-weight:500}
+.bc-scroll{overflow-x:auto;margin:8px 0}
+.bc-scroll table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px}
+.bc-scroll th,.bc-scroll td{padding:8px 12px;text-align:left;border-bottom:1px solid #e1e8f3}
+.bc-scroll thead{background:#f6f8fc;color:#465d80}
+.bc-scroll tbody th{font-weight:500}
+.bc-checks [data-success=true]{color:#07715b}
+.bc-checks [data-success=false]{color:#a14412}
+.bc-analysis .bc-checks small{font-size:12px}

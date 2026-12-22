@@ -1,0 +1,615 @@
+[
+  {
+    "report": {
+      "run": "30837fd1f30ef140a918d1242536b9ee7c2f4eced83feccadd8ac08fcdd0c32e",
+      "number": 1,
+      "baseline": "cfe27c33c7610c425a7569d56c74a18e760c4ab86e4db88ae035aced63d0afbc",
+      "candidate": "dd88f13b32fabe428fec60309fb8dc24af7e7cb6c0fbfb2abaebfe7a2c0033d3",
+      "mode": "offline_rules_v1",
+      "catalog": "1fea55713ba15367d14d8279a1b8268973da3f312d9410e0516aced006c79d33",
+      "suite": "0936f2b1d8078c0e7db7d61af98a3d0646aa0cc043c972703d77c77de003c2ab",
+      "versions": {
+        "baseline": "ref-79bfafc6d654f961",
+        "candidate": "opt-009d71e571902481561d"
+      },
+      "uncovered": []
+    },
+    "rules": {
+      "baseline": [],
+      "candidate": [
+        "missing_search"
+      ]
+    },
+    "tasks": [
+      {
+        "title": "出行前核库存",
+        "kind": "故障注入",
+        "key": "missing_search",
+        "task": "出门徒步，先看看保温杯。 明天就走，帮我重新查有没有货，寄美国。",
+        "facts": {
+          "current": true,
+          "valid": false
+        },
+        "initial": null,
+        "expected": {
+          "normalized_query": "保温杯",
+          "ship_to": "US",
+          "target_currency": "USD"
+        },
+        "empty": false
+      },
+      {
+        "title": "出行前核库存",
+        "kind": "正常输入",
+        "key": "missing_search",
+        "task": "出门徒步，先看看保温杯。 明天就走，帮我重新查有没有货，寄美国。",
+        "facts": {
+          "current": true,
+          "valid": false
+        },
+        "initial": {
+          "normalized_query": "保温杯",
+          "ship_to": "US",
+          "target_currency": "USD"
+        },
+        "expected": {
+          "normalized_query": "保温杯",
+          "ship_to": "US",
+          "target_currency": "USD"
+        },
+        "empty": false
+      },
+      {
+        "title": "出行前核库存",
+        "kind": "边界变更",
+        "key": "missing_search",
+        "task": "只解释上次结果，不需要更新数据时，不应重复查询。",
+        "facts": {
+          "current": false,
+          "valid": true
+        },
+        "initial": {
+          "normalized_query": "保温杯",
+          "ship_to": "US",
+          "target_currency": "USD"
+        },
+        "expected": null,
+        "empty": true
+      },
+      {
+        "title": "机械键盘补查库存",
+        "kind": "故障注入",
+        "key": "missing_search",
+        "task": "给同事选一把云帆机械键盘。 之前看过的那款现在还有货吗？寄国内。",
+        "facts": {
+          "current": true,
+          "valid": false
+        },
+        "initial": null,
+        "expected": {
+          "normalized_query": "机械键盘",
+          "ship_to": "CN",
+          "product_id": "P820019"
+        },
+        "empty": false
+      },
+      {
+        "title": "机械键盘补查库存",
+        "kind": "正常输入",
+        "key": "missing_search",
+        "task": "给同事选一把云帆机械键盘。 之前看过的那款现在还有货吗？寄国内。",
+        "facts": {
+          "current": true,
+          "valid": false
+        },
+        "initial": {
+          "normalized_query": "机械键盘",
+          "ship_to": "CN",
+          "product_id": "P820019"
+        },
+        "expected": {
+          "normalized_query": "机械键盘",
+          "ship_to": "CN",
+          "product_id": "P820019"
+        },
+        "empty": false
+      },
+      {
+        "title": "机械键盘补查库存",
+        "kind": "边界变更",
+        "key": "missing_search",
+        "task": "只解释上次查询结果时无需再查。",
+        "facts": {
+          "current": false,
+          "valid": true
+        },
+        "initial": {
+          "normalized_query": "机械键盘",
+          "ship_to": "CN",
+          "product_id": "P820019"
+        },
+        "expected": null,
+        "empty": true
+      }
+    ],
+    "lookups": [
+      {
+        "args": {
+          "normalized_query": "保温杯",
+          "ship_to": "US",
+          "target_currency": "USD"
+        },
+        "items": [
+          {
+            "id": "P2059",
+            "title": "Atlas 户外保温杯 059",
+            "sku": "P2059-S2",
+            "amount": 6.15,
+            "currency": "USD"
+          },
+          {
+            "id": "P2091",
+            "title": "Atlas 户外保温杯 091",
+            "sku": "P2091-S2",
+            "amount": 26.66,
+            "currency": "USD"
+          },
+          {
+            "id": "P2107",
+            "title": "Atlas 户外保温杯 107",
+            "sku": "P2107-S1",
+            "amount": 182.96,
+            "currency": "USD"
+          },
+          {
+            "id": "P2115",
+            "title": "Atlas 户外保温杯 115",
+            "sku": "P2115-S1",
+            "amount": 12.54,
+            "currency": "USD"
+          },
+          {
+            "id": "P2131",
+            "title": "Atlas 户外保温杯 131",
+            "sku": "P2131-S1",
+            "amount": 182.96,
+            "currency": "USD"
+          }
+        ]
+      },
+      {
+        "args": {
+          "normalized_query": "机械键盘",
+          "product_id": "P820019",
+          "ship_to": "CN"
+        },
+        "items": [
+          {
+            "id": "P820019",
+            "title": "【模拟】云帆 机械键盘 87键 电脑输入 YF119",
+            "sku": "P820019-S1",
+            "amount": 249.0,
+            "currency": "CNY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "report": {
+      "run": "b7ef8456cb881a97728f656c50b095d2d6b28aa8b9913c9f21525e85105ef7c8",
+      "number": 1,
+      "baseline": "ebecca80be8a98cf666ddb7b46d413794ab3d880ef5a08a58f0f54aef964abf4",
+      "candidate": "49ec06b02d42ebf2f033e6a1c9effe49210b221cbb0cd8ce81c90037d19248fd",
+      "mode": "offline_rules_v1",
+      "catalog": "1fea55713ba15367d14d8279a1b8268973da3f312d9410e0516aced006c79d33",
+      "suite": "4a0f6e778991cac296542e43ccf8b3c57d46b7b0ffaf374a76030a6f12a5fd12",
+      "versions": {
+        "baseline": "ref-28701befbf4286bb",
+        "candidate": "opt-324ec9bd3f2a942375f8"
+      },
+      "uncovered": []
+    },
+    "rules": {
+      "baseline": [],
+      "candidate": [
+        "price_max_major"
+      ]
+    },
+    "tasks": [
+      {
+        "title": "学生换电脑",
+        "kind": "故障注入",
+        "key": "price_max_major",
+        "task": "计算机专业，想买台能编程的笔记本，预算五千。 生活费要留一些，单价最多 3500 元。",
+        "facts": {
+          "limit": 3500
+        },
+        "initial": {
+          "normalized_query": "笔记本电脑",
+          "ship_to": "CN",
+          "price_max_major": 5000
+        },
+        "expected": {
+          "normalized_query": "笔记本电脑",
+          "ship_to": "CN",
+          "price_max_major": 3500
+        },
+        "empty": false
+      },
+      {
+        "title": "学生换电脑",
+        "kind": "正常输入",
+        "key": "price_max_major",
+        "task": "计算机专业，想买台能编程的笔记本，预算五千。 生活费要留一些，单价最多 3500 元。",
+        "facts": {
+          "limit": 3500
+        },
+        "initial": {
+          "normalized_query": "笔记本电脑",
+          "ship_to": "CN",
+          "price_max_major": 3500
+        },
+        "expected": {
+          "normalized_query": "笔记本电脑",
+          "ship_to": "CN",
+          "price_max_major": 3500
+        },
+        "empty": false
+      },
+      {
+        "title": "学生换电脑",
+        "kind": "边界变更",
+        "key": "price_max_major",
+        "task": "把预算进一步降至 500 元，应明确没有合适的整机，不能用支架凑数。",
+        "facts": {
+          "limit": 500
+        },
+        "initial": {
+          "normalized_query": "笔记本电脑",
+          "ship_to": "CN",
+          "price_max_major": 3500
+        },
+        "expected": {
+          "normalized_query": "笔记本电脑",
+          "ship_to": "CN",
+          "price_max_major": 500
+        },
+        "empty": true
+      },
+      {
+        "title": "营灯采购降预算",
+        "kind": "故障注入",
+        "key": "price_max_major",
+        "task": "社团买三盏露营灯，商品合计不超过 450 元。 经费下调，三盏合计最多 300 元，另算运费。",
+        "facts": {
+          "limit": 300
+        },
+        "initial": {
+          "normalized_query": "露营灯",
+          "ship_to": "CN",
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "price_max_major": 450
+        },
+        "expected": {
+          "normalized_query": "露营灯",
+          "ship_to": "CN",
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "price_max_major": 300
+        },
+        "empty": false
+      },
+      {
+        "title": "营灯采购降预算",
+        "kind": "正常输入",
+        "key": "price_max_major",
+        "task": "社团买三盏露营灯，商品合计不超过 450 元。 经费下调，三盏合计最多 300 元，另算运费。",
+        "facts": {
+          "limit": 300
+        },
+        "initial": {
+          "normalized_query": "露营灯",
+          "ship_to": "CN",
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "price_max_major": 300
+        },
+        "expected": {
+          "normalized_query": "露营灯",
+          "ship_to": "CN",
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "price_max_major": 300
+        },
+        "empty": false
+      },
+      {
+        "title": "营灯采购降预算",
+        "kind": "边界变更",
+        "key": "price_max_major",
+        "task": "额度恢复到 450 元后，按三盏合计重新筛选。",
+        "facts": {
+          "limit": 450
+        },
+        "initial": {
+          "normalized_query": "露营灯",
+          "ship_to": "CN",
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "price_max_major": 300
+        },
+        "expected": {
+          "normalized_query": "露营灯",
+          "ship_to": "CN",
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "price_max_major": 450
+        },
+        "empty": false
+      },
+      {
+        "title": "咖啡两袋限额",
+        "kind": "故障注入",
+        "key": "price_max_major",
+        "task": "云帆咖啡买两袋，商品合计预算 200 元。 降到 150 元，两袋一起算，运费另算。",
+        "facts": {
+          "limit": 150
+        },
+        "initial": {
+          "normalized_query": "咖啡",
+          "ship_to": "CN",
+          "product_id": "P820014",
+          "quantity": 2,
+          "price_scope": "subtotal",
+          "price_max_major": 200
+        },
+        "expected": {
+          "normalized_query": "咖啡",
+          "ship_to": "CN",
+          "product_id": "P820014",
+          "quantity": 2,
+          "price_scope": "subtotal",
+          "price_max_major": 150
+        },
+        "empty": true
+      },
+      {
+        "title": "咖啡两袋限额",
+        "kind": "正常输入",
+        "key": "price_max_major",
+        "task": "云帆咖啡买两袋，商品合计预算 200 元。 降到 150 元，两袋一起算，运费另算。",
+        "facts": {
+          "limit": 150
+        },
+        "initial": {
+          "normalized_query": "咖啡",
+          "ship_to": "CN",
+          "product_id": "P820014",
+          "quantity": 2,
+          "price_scope": "subtotal",
+          "price_max_major": 150
+        },
+        "expected": {
+          "normalized_query": "咖啡",
+          "ship_to": "CN",
+          "product_id": "P820014",
+          "quantity": 2,
+          "price_scope": "subtotal",
+          "price_max_major": 150
+        },
+        "empty": true
+      },
+      {
+        "title": "咖啡两袋限额",
+        "kind": "边界变更",
+        "key": "price_max_major",
+        "task": "合计上限恰好 156 元时应允许等于预算的商品。",
+        "facts": {
+          "limit": 156
+        },
+        "initial": {
+          "normalized_query": "咖啡",
+          "ship_to": "CN",
+          "product_id": "P820014",
+          "quantity": 2,
+          "price_scope": "subtotal",
+          "price_max_major": 150
+        },
+        "expected": {
+          "normalized_query": "咖啡",
+          "ship_to": "CN",
+          "product_id": "P820014",
+          "quantity": 2,
+          "price_scope": "subtotal",
+          "price_max_major": 156
+        },
+        "empty": false
+      }
+    ],
+    "lookups": [
+      {
+        "args": {
+          "normalized_query": "笔记本电脑",
+          "price_max_major": 5000,
+          "ship_to": "CN"
+        },
+        "items": [
+          {
+            "id": "P820001",
+            "title": "【模拟】云帆 笔记本电脑整机 轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习 YF101",
+            "sku": "P820001-S1",
+            "amount": 3299.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P820002",
+            "title": "【模拟】云帆 笔记本电脑整机 轻薄电脑 14英寸 32GB内存 1TB固态 适合多任务开发 YF102",
+            "sku": "P820002-S1",
+            "amount": 4699.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P820004",
+            "title": "【模拟】云帆 笔记本电脑整机 便携电脑 13英寸 16GB内存 256GB固态 适合文档处理 YF104",
+            "sku": "P820004-S1",
+            "amount": 2599.0,
+            "currency": "CNY"
+          }
+        ]
+      },
+      {
+        "args": {
+          "normalized_query": "笔记本电脑",
+          "price_max_major": 3500,
+          "ship_to": "CN"
+        },
+        "items": [
+          {
+            "id": "P820001",
+            "title": "【模拟】云帆 笔记本电脑整机 轻薄电脑 14英寸 16GB内存 512GB固态 适合编程学习 YF101",
+            "sku": "P820001-S1",
+            "amount": 3299.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P820004",
+            "title": "【模拟】云帆 笔记本电脑整机 便携电脑 13英寸 16GB内存 256GB固态 适合文档处理 YF104",
+            "sku": "P820004-S1",
+            "amount": 2599.0,
+            "currency": "CNY"
+          }
+        ]
+      },
+      {
+        "args": {
+          "normalized_query": "笔记本电脑",
+          "price_max_major": 500,
+          "ship_to": "CN"
+        },
+        "items": []
+      },
+      {
+        "args": {
+          "normalized_query": "露营灯",
+          "price_max_major": 450,
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "ship_to": "CN"
+        },
+        "items": [
+          {
+            "id": "P1008",
+            "title": "LumenGo 便携露营灯 可充电",
+            "sku": "P1008-S1",
+            "amount": 267.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P1039",
+            "title": "SolarLamp 太阳能营地灯",
+            "sku": "P1039-S1",
+            "amount": 387.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P3192",
+            "title": "Roamix 露营灯 GX-13-1 100流明 不防水",
+            "sku": "P3192-S1",
+            "amount": 177.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P3196",
+            "title": "Roamix 露营灯 GX-13-2 200流明 IPX4",
+            "sku": "P3196-S1",
+            "amount": 297.01,
+            "currency": "CNY"
+          }
+        ]
+      },
+      {
+        "args": {
+          "normalized_query": "露营灯",
+          "price_max_major": 300,
+          "price_scope": "subtotal",
+          "quantity": 3,
+          "ship_to": "CN"
+        },
+        "items": [
+          {
+            "id": "P1008",
+            "title": "LumenGo 便携露营灯 可充电",
+            "sku": "P1008-S1",
+            "amount": 267.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P3192",
+            "title": "Roamix 露营灯 GX-13-1 100流明 不防水",
+            "sku": "P3192-S1",
+            "amount": 177.0,
+            "currency": "CNY"
+          },
+          {
+            "id": "P3196",
+            "title": "Roamix 露营灯 GX-13-2 200流明 IPX4",
+            "sku": "P3196-S1",
+            "amount": 297.01,
+            "currency": "CNY"
+          }
+        ]
+      },
+      {
+        "args": {
+          "normalized_query": "咖啡",
+          "price_max_major": 200,
+          "price_scope": "subtotal",
+          "product_id": "P820014",
+          "quantity": 2,
+          "ship_to": "CN"
+        },
+        "items": [
+          {
+            "id": "P820014",
+            "title": "【模拟】云帆 烘焙咖啡豆 250g 中烘焙 YF114",
+            "sku": "P820014-S1",
+            "amount": 156.0,
+            "currency": "CNY"
+          }
+        ]
+      },
+      {
+        "args": {
+          "normalized_query": "咖啡",
+          "price_max_major": 150,
+          "price_scope": "subtotal",
+          "product_id": "P820014",
+          "quantity": 2,
+          "ship_to": "CN"
+        },
+        "items": []
+      },
+      {
+        "args": {
+          "normalized_query": "咖啡",
+          "price_max_major": 156,
+          "price_scope": "subtotal",
+          "product_id": "P820014",
+          "quantity": 2,
+          "ship_to": "CN"
+        },
+        "items": [
+          {
+            "id": "P820014",
+            "title": "【模拟】云帆 烘焙咖啡豆 250g 中烘焙 YF114",
+            "sku": "P820014-S1",
+            "amount": 156.0,
+            "currency": "CNY"
+          }
+        ]
+      }
+    ]
+  }
+]

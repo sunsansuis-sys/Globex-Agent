@@ -1,0 +1,6 @@
+.gx-supply { background:var(--surface-subtle,#f5f8f7); padding:12px; border-radius:12px; margin:8px 0; font-size:13px; line-height:1.6; overflow-wrap:anywhere; color:#254641 }
+.gx-supply small {display:block; font-size:12px; color:#526662}
+.gx-supply-actions {display:flex; gap:6px; flex-wrap:wrap; margin:5px 0}
+.gx-supply-actions button {background:white; border:1px solid #bacec9; color:#155b4e; padding:6px 10px; border-radius:8px; font-size:13px; cursor:pointer}
+.gx-supply-actions button:disabled {opacity:.6; cursor:wait}
+.gx-supply article {border-top:1px solid #dbe5df; padding:9px 0}

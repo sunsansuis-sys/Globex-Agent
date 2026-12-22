@@ -1,0 +1,153 @@
+/* Globex 工作台：共用导航、品牌色与页面层级。 */
+.globex-workbench {
+  --sidebar-width: 244px;
+  --ink: #182035;
+  --muted: #606b81;
+  --accent: #2854f5;
+  --green: var(--accent);
+  --sage: #eaf0ff;
+  --line: #e3e7ef;
+  --orange: var(--accent);
+  color: var(--ink);
+}
+.globex-workbench .workbench-atmosphere { background: #fff; }
+.globex-workbench .workbench-atmosphere::before,
+.globex-workbench .workbench-atmosphere::after { content: none; }
+.globex-workbench.has-atmosphere .workbench-atmosphere {
+  background: radial-gradient(ellipse at 85% 0%, #edf3ff 0%, transparent 47%), linear-gradient(#fbfcff, #fff 80%);
+}
+.globex-workbench.management-view .workbench-atmosphere { background-color: #f7f9fc; }
+.globex-workbench .sidebar {
+  padding: 28px 17px 20px;
+  background: #f6f8fc;
+  border-right: 1px solid var(--line);
+  backdrop-filter: none;
+  overflow-y: auto;
+}
+.globex-workbench .brand { padding: 0 10px 30px; gap: 10px; }
+.globex-workbench .brand-name { font: 750 29px/1 Arial, sans-serif; letter-spacing: -1.4px; color: var(--ink); }
+.globex-workbench .brand-mark { width: 35px; height: 35px; padding: 0; }
+.globex-workbench .new-chat {
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px #2854f51c;
+  margin-bottom: 18px;
+}
+.globex-workbench .new-chat:hover { background: #1942d7; }
+.globex-workbench .nav { gap: 3px; }
+.globex-workbench .nav-item { min-height: 43px; gap: 13px; padding: 10px 13px; font-size: 14px; color: #364159; border-radius: 10px; }
+.globex-workbench :is(.nav-item, .new-chat) > svg { width: 19px; height: 19px; stroke-width: 1.8; }
+.globex-workbench .nav-item:hover, .globex-workbench .history-short:hover { background: #edf0f7; }
+.globex-workbench .nav-item.active, .globex-workbench .history-short.current { background: #e5edff; color: #204cd9; box-shadow: none; font-weight: 650; }
+.globex-workbench .nav-label { color: var(--muted); font-size: 12px; margin: 22px 10px 8px; padding-top: 22px; border-top: 1px solid #dfe5ef; letter-spacing: .4px; }
+.globex-workbench .nav-label span:last-child { font-size: 12px; }
+.globex-workbench .history-short { color: #505d75; font-size: 13px; padding: 10px 12px; min-height: 38px; border-radius: 8px; gap: 10px; }
+.globex-workbench .sidebar-empty { color: #6d788e; font-size: 13px; margin: 8px 0; }
+.globex-workbench .profile-edit { display: flex; width: 100%; text-align: left; background: transparent; border: 0; border-top: 1px solid #e9ebf2; padding: 16px 4px 0; gap: 10px; border-radius: 0; }
+.globex-workbench .profile-edit:hover .profile-name { color: var(--accent); }
+.globex-workbench .profile-edit .avatar { width: 36px; height: 36px; flex-shrink: 0; border: 0; color: var(--accent); background: #dee8ff; border-radius: 50%; font-size: 15px; }
+.profile-copy { min-width: 0; flex: 1; }
+.globex-workbench .profile-name { font-size: 13px; color: #334155; font-weight: 600; }
+.globex-workbench .profile-caption { font-size: 11px; color: #718096; margin-top: 3px; }
+.profile-copy > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.globex-workbench main { padding: 24px 40px 240px; }
+.globex-workbench .content { max-width: 1180px; }
+.globex-workbench .topbar { margin-bottom: 30px; min-height: 40px; gap: 12px; }
+.globex-workbench .workspace-page-title { min-width: 0; }
+.globex-workbench .workspace-page-title h1 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.globex-workbench .topbar-actions { flex-shrink: 0; gap: 12px; }
+.globex-workbench .location { background: transparent; color: #55637b; border: none; font-size: 13px; padding: 6px; max-width: 32vw; overflow-wrap: anywhere; }
+.globex-workbench .location svg { width: 16px; height: 16px; }
+.globex-workbench .icon-button { background: #fff; color: #465576; width: 36px; height: 36px; }
+.globex-workbench .atmosphere-toggle[aria-pressed=true] { color: var(--accent); border-color: #cbd9ff; }
+.globex-workbench .atmosphere-toggle[aria-pressed=true] svg { fill: #c4d5ff; }
+.globex-workbench main.management-main { padding-bottom: 48px; }
+.globex-workbench .buyer-workspace { padding-top: 8px; }
+.globex-workbench :is(.workspace-editor,.workspace-library,.purchases-workspace,.order-card,.product-card) {
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 4px 16px #26395c05;
+}
+.globex-workbench :is(.skill-create,.workspace-save), .globex-workbench .automation-workspace button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.globex-workbench .query-bubble { color: #20376f; background: #e9f0ff; }
+.globex-workbench :is(.assistant-mark, .query-avatar) { background: #e3ecff; color: #254bd1; }
+.globex-workbench .assistant-text { color: #2e394e; }
+.globex-workbench .conversation :is(.query-bubble,.assistant-text,.markdown) { font-size: 14px; line-height: 1.75; }
+.globex-workbench .suggestion { color: #34476b; background: white; border-color: #dce4f3; font-size: 13px; }
+.globex-workbench .suggestion:hover { background: var(--sage); color: #204cd9; }
+.globex-workbench .compact-product-grid .product-title { font-size: 14px; color: var(--ink); }
+.globex-workbench .compact-product-grid .product-topline { font-size: 11px; color: var(--muted); }
+.globex-workbench .compact-product-grid .product-card:hover { border-color: #b8cbff; box-shadow: 0 6px 18px #223a7910; }
+.purchases-workspace { background: #fff; border: 1px solid #e3e7ef; border-radius: 20px; padding: 0 28px 28px; box-shadow: 0 8px 30px #27344904; }
+.purchase-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 30px 0 26px; }
+.section-kicker { color: #2854f5; font-size: 10px; font-weight: 650; letter-spacing: 1.8px; }
+.purchase-heading h2 { margin: 8px 0; color: #29354b; font-size: 25px; font-weight: 600; letter-spacing: -.5px; }
+.purchase-heading p { margin: 0; color: #758197; font-size: 13px; }
+.purchase-heading-icon { width: 62px; height: 62px; border-radius: 18px; background: #eaf0ff; display: grid; place-items: center; transform: rotate(-7deg); color: #3862ed; }
+.purchase-heading-icon svg { width: 29px; height: 29px; }
+.purchase-tabs { gap: 28px; border-color: #e8ebf2; }
+.purchase-tabs button { padding: 12px 3px 16px; font-size: 14px; color: #66738b; }
+.purchase-tabs button[aria-selected=true] { color: #2854f5; border-bottom: 3px solid #2854f5; }
+.compact-orders .orders-toolbar { margin: 22px 0 16px; }
+.compact-orders .orders-toolbar > div { background: #f3f4f8; padding: 4px; border-radius: 9px; gap: 2px; }
+.compact-orders .orders-toolbar button { font-size: 12px; color: #66738a; padding: 8px 14px; border-color: #e5e8f0; }
+.compact-orders .orders-toolbar > div button { background: transparent; border-color: transparent; }
+.compact-orders .orders-toolbar button[aria-pressed=true] { background: #fff; color: #204cd9; border-color: #e5e5ef; box-shadow: 0 1px 3px #27344908; }
+.compact-orders .order-empty { min-height: 340px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; background: linear-gradient(180deg,#fafbfe,#fff); border: 1px dashed #e1e5ef; border-radius: 14px; padding: 40px 20px; margin-top: 10px; }
+.empty-symbol { width: 70px; height: 70px; border: 1px solid #dee7ff; border-radius: 22px; display: grid; place-items: center; color: #3862ed; background: #eaf0ff; box-shadow: 0 8px 16px #2854f509; }
+.empty-symbol svg { width: 30px; height: 30px; }
+.compact-orders .order-empty h2 { font-size: 21px; color: #334155; margin: 22px 0 8px; }
+.compact-orders .order-empty p { font-size: 13px; color: #6b7890; max-width: 420px; margin: 0 0 24px; line-height: 1.9; }
+.globex-workbench .primary-action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #2854f5; border-radius: 9px; padding: 10px 20px; color: #fff; background: #2854f5; font-size: 13px; font-weight: 600; }
+.globex-workbench .primary-action:hover { background: #1942d7; }
+.primary-action svg { width: 15px; height: 15px; }
+.order-empty > small { color: #7e899c; font-size: 11px; margin-top: 15px; }
+.compact-orders .order-card { background: #fff; }
+.compact-orders .order-lines strong { color: #334155; font-size: 13px; }
+.profile-form { padding: 8px; }
+.profile-form h2 { color: #29354b; font-size: 24px; margin: 10px 0; }
+.profile-form > p { color: #67758c; font-size: 13px; margin-bottom: 26px; }
+.profile-form label { display: grid; gap: 8px; margin-top: 18px; color: #42516a; font-size: 13px; }
+.profile-form input { width: 100%; border: 1px solid #dce2ed; border-radius: 9px; background: #fff; padding: 11px 12px; color: #334155; font-size: 16px; }
+.profile-identity { margin-top: 24px; padding: 14px; background: #f5f6fa; border-radius: 10px; font-size: 12px; color: #5c6980; overflow-wrap: anywhere; }
+.profile-identity small { display: block; margin-top: 6px; line-height: 1.8; }
+.profile-form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.profile-form-actions > button { border: 1px solid #e1e5ee; background: #fff; border-radius: 9px; padding: 10px 18px; color: #59677e; }
+.profile-form-actions > .primary-action { background: #2854f5; border-color: #2854f5; color: #fff; }
+.profile-form-actions > .primary-action:hover { background: #1942d7; }
+@media(min-width:1800px) { .globex-workbench .content { max-width: 1360px; } }
+@media(max-width:1100px) and (min-width:761px) { .globex-workbench { --sidebar-width: 220px; } .globex-workbench main { padding-left: 28px; padding-right: 28px; } }
+@media(max-width:760px) {
+  .globex-workbench .sidebar { width: min(280px,85vw); padding: 24px 18px 18px; }
+  .globex-workbench main { margin-left: 0; padding: 20px 16px 260px; }
+  .globex-workbench .topbar { margin-bottom: 20px; }
+  .globex-workbench .workspace-page-title h1 { font-size: 16px; }
+  .globex-workbench .workbench-atmosphere { left: 0; }
+    .purchases-workspace { padding: 0 16px 16px; border-radius: 15px; }
+  .purchase-heading { padding: 24px 0; }
+  .purchase-heading h2 { font-size: 20px; }
+  .purchase-heading-icon { display: none; }
+  .compact-orders .order-empty { min-height: 320px; padding: 30px 16px; }
+  .compact-orders .orders-toolbar { flex-wrap: wrap; }
+  .compact-orders .orders-toolbar button { padding: 7px 10px; }
+  .purchase-tabs { gap: 24px; }
+  .globex-workbench .location { font-size: 12px; padding: 6px 0; }
+}
+@media(max-height:820px) and (min-width:761px) { .globex-workbench .sidebar { padding-top: 20px; } .globex-workbench .brand { padding-bottom: 20px; } .globex-workbench .nav-label { margin-top: 18px; } }

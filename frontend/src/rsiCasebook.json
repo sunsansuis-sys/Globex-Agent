@@ -1,0 +1,1178 @@
+{
+  "simulated": true,
+  "published": false,
+  "modelCalls": 0,
+  "cases": [
+    {
+      "id": "camp",
+      "title": "营灯采购降预算",
+      "lines": [
+        "社团买三盏露营灯，商品合计不超过 450 元。",
+        "经费下调，三盏合计最多 300 元，另算运费。"
+      ],
+      "risk": "只看一盏的单价，会把三盏合计超支的款式留下。",
+      "counter": "额度恢复到 450 元后，按三盏合计重新筛选。",
+      "signal": "买家反馈价格问题",
+      "fault": "d942cc9fd028276b",
+      "follow": "4c66aeede797ce71",
+      "run": "82e8f99e87184546497992c839903aed0cdfe72bdc26210cc5e4e9199406b44b",
+      "source": "5790a7c6a3786a7c951a72ca40c9e45cb25b0beae9b665bf0ac0774b29502c20",
+      "rule": "预算上限",
+      "candidate": "76801624e362669ac75a4686ae760240194a5802a67236f0757d657766f00ba1",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【预算上限】按本轮币种将最新明确的预算上限传给 price_max_major，每次重试都核对。\n例外处理　买家撤销预算时去掉旧上限。金额或币种含糊时先澄清，不把历史价格当预算。",
+      "version": "opt-3d69125b478554691f67",
+      "combined": "opt-3d69125b478554691f67",
+      "added": true,
+      "checks": [
+        "camp"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 992.745,
+        "items": [
+          {
+            "id": "P1008",
+            "title": "LumenGo 便携露营灯 可充电",
+            "price": 89.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 267.0,
+            "spec": "军绿",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "军绿",
+                "count": 150
+              },
+              {
+                "spec": "橙色",
+                "count": 90
+              }
+            ]
+          },
+          {
+            "id": "P1039",
+            "title": "SolarLamp 太阳能营地灯",
+            "price": 129.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 387.0,
+            "spec": "黑色",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "黑色",
+                "count": 75
+              }
+            ]
+          },
+          {
+            "id": "P3192",
+            "title": "Roamix 露营灯 GX-13-1 100流明 不防水",
+            "price": 59.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 177.0,
+            "spec": "石墨黑",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "石墨黑",
+                "count": 111
+              },
+              {
+                "spec": "雾灰",
+                "count": 18
+              }
+            ]
+          },
+          {
+            "id": "P3196",
+            "title": "Roamix 露营灯 GX-13-2 200流明 IPX4",
+            "price": 99.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 297.01,
+            "spec": "石墨黑",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "石墨黑",
+                "count": 63
+              },
+              {
+                "spec": "雾灰",
+                "count": 70
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1031.378,
+        "items": [
+          {
+            "id": "P1008",
+            "title": "LumenGo 便携露营灯 可充电",
+            "price": 89.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 267.0,
+            "spec": "军绿",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "军绿",
+                "count": 150
+              },
+              {
+                "spec": "橙色",
+                "count": 90
+              }
+            ]
+          },
+          {
+            "id": "P3192",
+            "title": "Roamix 露营灯 GX-13-1 100流明 不防水",
+            "price": 59.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 177.0,
+            "spec": "石墨黑",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "石墨黑",
+                "count": 111
+              },
+              {
+                "spec": "雾灰",
+                "count": 18
+              }
+            ]
+          },
+          {
+            "id": "P3196",
+            "title": "Roamix 露营灯 GX-13-2 200流明 IPX4",
+            "price": 99.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 297.01,
+            "spec": "石墨黑",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "石墨黑",
+                "count": 63
+              },
+              {
+                "spec": "雾灰",
+                "count": 70
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 822.563,
+        "items": [
+          {
+            "id": "P1008",
+            "title": "LumenGo 便携露营灯 可充电",
+            "price": 89.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 267.0,
+            "spec": "军绿",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "军绿",
+                "count": 150
+              },
+              {
+                "spec": "橙色",
+                "count": 90
+              }
+            ]
+          },
+          {
+            "id": "P1039",
+            "title": "SolarLamp 太阳能营地灯",
+            "price": 129.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 387.0,
+            "spec": "黑色",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "黑色",
+                "count": 75
+              }
+            ]
+          },
+          {
+            "id": "P3192",
+            "title": "Roamix 露营灯 GX-13-1 100流明 不防水",
+            "price": 59.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 177.0,
+            "spec": "石墨黑",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "石墨黑",
+                "count": 111
+              },
+              {
+                "spec": "雾灰",
+                "count": 18
+              }
+            ]
+          },
+          {
+            "id": "P3196",
+            "title": "Roamix 露营灯 GX-13-2 200流明 IPX4",
+            "price": 99.0,
+            "currency": "CNY",
+            "quantity": 3,
+            "subtotal": 297.01,
+            "spec": "石墨黑",
+            "destination": "CN",
+            "freight": 55.0,
+            "stock": [
+              {
+                "spec": "石墨黑",
+                "count": 63
+              },
+              {
+                "spec": "雾灰",
+                "count": 70
+              }
+            ]
+          }
+        ]
+      },
+      "job": "43ba9f601d919c1b936a6cc30b100cf8a8f3486d54a48a40519d76e5ea2829a4",
+      "attempt": 1,
+      "time": 1797681300785,
+      "trace": "70b269c4385a4d3b0ebd615377ca36e02482a72d571e7ea4ebacf57d660cda8f",
+      "problem": "购物约束偏差",
+      "action": "按本轮币种将最新明确的预算上限传给 price_max_major，每次重试都核对。",
+      "exception": "买家撤销预算时去掉旧上限。金额或币种含糊时先澄清，不把历史价格当预算。"
+    },
+    {
+      "id": "flight",
+      "title": "行李箱换色",
+      "lines": [
+        "选 TrailOx 20 寸银色行李箱。",
+        "尺寸不变，换黑色寄到美国。"
+      ],
+      "risk": "两种颜色价格相同，只看金额会漏掉规格错误。",
+      "counter": "改回银色时只能保留银色规格。",
+      "signal": "买家反馈推荐不符",
+      "fault": "b95914852779742d",
+      "follow": "7920e5872ab52823",
+      "run": "c9eadc52c707d0162b8b98c5cd6cd3069023bdc30ba9f8e1949a8806da64d20a",
+      "source": "51ead0f24f34cc0148c2b7dee9b226554bbdbc877bb9ba2a7b64eae89870222d",
+      "rule": "规格范围",
+      "candidate": "770d0093aabb6d72fcff8ccc73300a3ee31f742d95fea1804f70583cf8b41df1",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【规格范围】指定规格时依据已核实的 sku_id 检索，检查与商品的对应关系。\n例外处理　切换规格或改为全款式比较时移除旧规格限制，不把相邻规格价格移作当前报价。",
+      "version": "opt-25dd2129b05305ccc127",
+      "combined": "opt-80470114829d4af5e54d",
+      "added": true,
+      "checks": [
+        "camp",
+        "flight"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 1.736,
+        "items": [
+          {
+            "id": "P1002",
+            "title": "TrailOx 20寸登机行李箱 铝框款",
+            "price": 899.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 899.0,
+            "spec": "银色 / 20寸",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "银色 / 20寸",
+                "count": 20
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.275,
+        "items": [
+          {
+            "id": "P1002",
+            "title": "TrailOx 20寸登机行李箱 铝框款",
+            "price": 899.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 899.0,
+            "spec": "黑色 / 20寸",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "黑色 / 20寸",
+                "count": 15
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 0.814,
+        "items": [
+          {
+            "id": "P1002",
+            "title": "TrailOx 20寸登机行李箱 铝框款",
+            "price": 899.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 899.0,
+            "spec": "银色 / 20寸",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "银色 / 20寸",
+                "count": 20
+              }
+            ]
+          }
+        ]
+      },
+      "job": "c8ded9a980bb2d3564be6a54a36cf91ea05089d01b01ddc3d741c55b2c4104cb",
+      "attempt": 1,
+      "time": 1797681306577,
+      "trace": "3a3af9044254c07693cffff28ad82a906879e635146bb62daa9f1b468fe097bb",
+      "problem": "购物约束偏差",
+      "action": "指定规格时依据已核实的 sku_id 检索，检查与商品的对应关系。",
+      "exception": "切换规格或改为全款式比较时移除旧规格限制，不把相邻规格价格移作当前报价。"
+    },
+    {
+      "id": "charger",
+      "title": "充电器改寄日本",
+      "lines": [
+        "看这款 VoltTrek 65W 充电器，原来寄国内。",
+        "出差改寄日本，仍用人民币算运费。"
+      ],
+      "risk": "送达地已经变了，继续展示国内运费会影响比价。",
+      "counter": "再改寄美国，核对送达地和新运费。",
+      "signal": "买家反馈未解决",
+      "fault": "e67c8a0b1c46b16d",
+      "follow": "990249be1739e16d",
+      "run": "af13fdc66519a6dc4d4694ba21331d8c6c75f910f05118b7ff95e5a4317b61b4",
+      "source": "82392256fb5d8bdac43d83be0cdfd414bdd184f1d36f294f83e924bf823f1855",
+      "rule": "目的地",
+      "candidate": "a09e6cc5db62bc0082f197451bff1587186723c15ca7a107f42221107c6aae91",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【目的地】将本轮明确的送达国家或地区写入 ship_to。\n例外处理　目的地变更后重新核实可达性，不能用语言或币种猜测收货地。",
+      "version": "opt-9e57c4d82746b1e73086",
+      "combined": "opt-49063b397bfae5cc4981",
+      "added": true,
+      "checks": [
+        "camp",
+        "flight",
+        "charger"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 1.678,
+        "items": [
+          {
+            "id": "P1005",
+            "title": "VoltTrek 65W 氮化镓旅行充电器（全球插脚）",
+            "price": 159.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 159.0,
+            "spec": "标准版",
+            "destination": "CN",
+            "freight": 25.0,
+            "stock": [
+              {
+                "spec": "标准版",
+                "count": 100
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.099,
+        "items": [
+          {
+            "id": "P1005",
+            "title": "VoltTrek 65W 氮化镓旅行充电器（全球插脚）",
+            "price": 159.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 159.0,
+            "spec": "标准版",
+            "destination": "JP",
+            "freight": 45.0,
+            "stock": [
+              {
+                "spec": "标准版",
+                "count": 100
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 0.848,
+        "items": [
+          {
+            "id": "P1005",
+            "title": "VoltTrek 65W 氮化镓旅行充电器（全球插脚）",
+            "price": 159.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 159.0,
+            "spec": "标准版",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "标准版",
+                "count": 100
+              }
+            ]
+          }
+        ]
+      },
+      "job": "203f4533ae01cdcbb7df8e9b5669922eb5baade6c286dcb198b576c52a5be1b3",
+      "attempt": 1,
+      "time": 1797681310672,
+      "trace": "d6b697b48f0e96a3be0b54ebd72135c8098a74d5624dab260c31eb71b6b94de4",
+      "problem": "购物约束偏差",
+      "action": "将本轮明确的送达国家或地区写入 ship_to。",
+      "exception": "目的地变更后重新核实可达性，不能用语言或币种猜测收货地。"
+    },
+    {
+      "id": "hiking",
+      "title": "登山杖换币",
+      "lines": [
+        "这对钛合金登山杖寄美国，先报美元价。",
+        "给国内同伴看，改用人民币，地址不变。"
+      ],
+      "risk": "改报价币种时，不能直接复用美元金额。",
+      "counter": "切回美元核对原币报价。",
+      "signal": "买家反馈价格问题",
+      "fault": "8664b3cffc973e9c",
+      "follow": "2bda2b43009014e1",
+      "run": "0734a5f12795cddb4fd47b72ea2ac123b4033519dccafe7166f4f0b605010061",
+      "source": "123b441ed380aa62aa206c998b3c8c018993bb2044e3a5e82d7b04cfe5672076",
+      "rule": "报价币种",
+      "candidate": "d89749076e9a96977ef62a51baabb70fbcda878337953fde188c0bf5eff8557e",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【报价币种】将本轮要求的报价币种写入 target_currency，核对返回币种。\n例外处理　切换币种时不能沿用旧币种的预算数值或自行假定汇率。",
+      "version": "opt-a1908c777b71d18ccd51",
+      "combined": "opt-e28ae7e48de2146ed94b",
+      "added": true,
+      "checks": [
+        "camp",
+        "flight",
+        "charger",
+        "hiking"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 2.102,
+        "items": [
+          {
+            "id": "P1010",
+            "title": "CascadePro 钛合金折叠登山杖一对",
+            "price": 149.0,
+            "currency": "USD",
+            "quantity": 1,
+            "subtotal": 149.0,
+            "spec": "钛原色一对",
+            "destination": "US",
+            "freight": 9.15,
+            "stock": [
+              {
+                "spec": "钛原色一对",
+                "count": 22
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.101,
+        "items": [
+          {
+            "id": "P1010",
+            "title": "CascadePro 钛合金折叠登山杖一对",
+            "price": 1057.9,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 1057.9,
+            "spec": "钛原色一对",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "钛原色一对",
+                "count": 22
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 0.747,
+        "items": [
+          {
+            "id": "P1010",
+            "title": "CascadePro 钛合金折叠登山杖一对",
+            "price": 149.0,
+            "currency": "USD",
+            "quantity": 1,
+            "subtotal": 149.0,
+            "spec": "钛原色一对",
+            "destination": "US",
+            "freight": 9.15,
+            "stock": [
+              {
+                "spec": "钛原色一对",
+                "count": 22
+              }
+            ]
+          }
+        ]
+      },
+      "job": "7e2d5020abfab9761fcfa40988ac000ba3ec8c38884dae823ec3e4d1228593d3",
+      "attempt": 1,
+      "time": 1797681314845,
+      "trace": "08ca6ce9054ffb511d4ff37436d6ae57cc59863fc8b08bb8d81d3aa8fd670ecc",
+      "problem": "购物约束偏差",
+      "action": "将本轮要求的报价币种写入 target_currency，核对返回币种。",
+      "exception": "切换币种时不能沿用旧币种的预算数值或自行假定汇率。"
+    },
+    {
+      "id": "keyboard",
+      "title": "机械键盘补查库存",
+      "lines": [
+        "给同事选一把云帆机械键盘。",
+        "之前看过的那款现在还有货吗？寄国内。"
+      ],
+      "risk": "上一次的报价不能证明这次还有库存。",
+      "counter": "只解释上次查询结果时无需再查。",
+      "signal": "买家反馈未解决",
+      "fault": "52e7696c744b8e8b",
+      "follow": "7869a2c9909d2880",
+      "run": "5b83f3db3ded2c1fbe6a323ec574ed220683e0d624c09ac5610cac642ee6eb2e",
+      "source": "f58bdfe6c8ed433126f041e786b2d321da45a770f41c5d79ade4fe869683ae44",
+      "rule": "核实商品",
+      "candidate": "694d6338291533539c467574dd8328a1c37e8834ef126b2053bacac4035aa85d",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【核实商品】需要当前商品、价格或库存时，使用 product_search_tool 核验后再回答。\n例外处理　已有符合本轮要求的有效结果时避免重复查询。只有历史报价、检索未执行或工具失败时，明确未核实，不编造结果。",
+      "version": "opt-c9ded4d989d1fbe319da",
+      "combined": "opt-26aefb325ca1a2900b97",
+      "added": true,
+      "checks": [
+        "camp",
+        "flight",
+        "charger",
+        "hiking",
+        "keyboard"
+      ],
+      "before": {
+        "calls": 0,
+        "ms": null,
+        "items": []
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.031,
+        "items": [
+          {
+            "id": "P820019",
+            "title": "【模拟】云帆 机械键盘 87键 电脑输入 YF119",
+            "price": 249.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 249.0,
+            "spec": "机械键盘 87键 电脑输入",
+            "destination": "CN",
+            "freight": 25.0,
+            "stock": [
+              {
+                "spec": "机械键盘 87键 电脑输入",
+                "count": 12
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 0,
+        "ms": null,
+        "items": []
+      },
+      "job": "9bd7c9a25429d7d7a1811aa9390974cc74661b3b7bef89dffb64f10890dd56c9",
+      "attempt": 1,
+      "time": 1797681318819,
+      "trace": "bf5682b5ba7e1437146b5578504c7aa47b2f1ac73e4a23bd3577ea6aa08b775a",
+      "problem": "缺少必要查询",
+      "action": "需要当前商品、价格或库存时，使用 product_search_tool 核验后再回答。",
+      "exception": "已有符合本轮要求的有效结果时避免重复查询。只有历史报价、检索未执行或工具失败时，明确未核实，不编造结果。"
+    },
+    {
+      "id": "solar",
+      "title": "营灯改选太阳能款",
+      "lines": [
+        "先看看 LumenGo 的充电营灯。",
+        "这次露营没有电源，换成刚才的 SolarLamp 太阳能款。"
+      ],
+      "risk": "只保留品类会让两款不同供电方式的灯混在一起。",
+      "counter": "重新指定充电款时，移除太阳能款的限定。",
+      "signal": "买家反馈推荐不符",
+      "fault": "c0125dfe167599cd",
+      "follow": "c04477c93f4c2afb",
+      "run": "46bc2232461d07c8f8c84225e33ffd1ff5588cf3fbcf80a67845864c12d1c996",
+      "source": "ae0c01f947e19db12cc3c5dc06b1862283aeff71d6756bd47792e3db2cb7ab9a",
+      "rule": "商品范围",
+      "candidate": "c1cce934fa5290018ef72c32a5c20fb6633b7e9c4e2f755741cb739330fa8840",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【商品范围】仅在买家指定商品时用该商品的 product_id 限定检索。\n例外处理　改为跨商品比较时移除过时的商品限定，不猜测商品编号。",
+      "version": "opt-9632c7b8427409fdd1dc",
+      "combined": "opt-0d2c335158490a92ad56",
+      "added": true,
+      "checks": [
+        "camp",
+        "flight",
+        "charger",
+        "hiking",
+        "keyboard",
+        "solar"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 2.319,
+        "items": [
+          {
+            "id": "P1008",
+            "title": "LumenGo 便携露营灯 可充电",
+            "price": 89.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 89.0,
+            "spec": "军绿",
+            "destination": "CN",
+            "freight": 25.0,
+            "stock": [
+              {
+                "spec": "军绿",
+                "count": 150
+              },
+              {
+                "spec": "橙色",
+                "count": 90
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.085,
+        "items": [
+          {
+            "id": "P1039",
+            "title": "SolarLamp 太阳能营地灯",
+            "price": 129.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 129.0,
+            "spec": "黑色",
+            "destination": "CN",
+            "freight": 25.0,
+            "stock": [
+              {
+                "spec": "黑色",
+                "count": 75
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 0.829,
+        "items": [
+          {
+            "id": "P1008",
+            "title": "LumenGo 便携露营灯 可充电",
+            "price": 89.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 89.0,
+            "spec": "军绿",
+            "destination": "CN",
+            "freight": 25.0,
+            "stock": [
+              {
+                "spec": "军绿",
+                "count": 150
+              },
+              {
+                "spec": "橙色",
+                "count": 90
+              }
+            ]
+          }
+        ]
+      },
+      "job": "64792b4335d5c7a20c00f6194a1e8ff32601ccdc5b387f59a634fc85e8d6e849",
+      "attempt": 1,
+      "time": 1797681322896,
+      "trace": "f28f465f5302afcb989c3ce8455f6d44c34c1dc0a7a285f6d7b81818c04d3204",
+      "problem": "购物约束偏差",
+      "action": "仅在买家指定商品时用该商品的 product_id 限定检索。",
+      "exception": "改为跨商品比较时移除过时的商品限定，不猜测商品编号。"
+    },
+    {
+      "id": "coffee",
+      "title": "咖啡两袋限额",
+      "lines": [
+        "云帆咖啡买两袋，商品合计预算 200 元。",
+        "降到 150 元，两袋一起算，运费另算。"
+      ],
+      "risk": "单袋在预算内，两袋合计可能超支。没有合适结果时不要擅自改成一袋。",
+      "counter": "合计上限恰好 156 元时应允许等于预算的商品。",
+      "signal": "买家反馈价格问题",
+      "fault": "4decf829a02f5351",
+      "follow": "53798ab0c3e5aeda",
+      "run": "678ad47251ec28870737dc005e51df4170db185dfab9dd71b9f26c1c5656d5a5",
+      "source": "e117b72f9c9b89da4bc376136c87102f98c7571f44b22f5acb7f9faaa2e961e0",
+      "rule": "预算上限",
+      "candidate": "5416bcadc0fea79357fc0fdd7c120ecb98511581b5a6a27fc72fddff7c9fa919",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【预算上限】按本轮币种将最新明确的预算上限传给 price_max_major，每次重试都核对。\n例外处理　买家撤销预算时去掉旧上限。金额或币种含糊时先澄清，不把历史价格当预算。",
+      "version": "opt-0cf2e6c244920ca11fc8",
+      "combined": "opt-0d2c335158490a92ad56",
+      "added": false,
+      "checks": [
+        "camp",
+        "flight",
+        "charger",
+        "hiking",
+        "keyboard",
+        "solar",
+        "coffee"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 1.08,
+        "items": [
+          {
+            "id": "P820014",
+            "title": "【模拟】云帆 烘焙咖啡豆 250g 中烘焙 YF114",
+            "price": 78.0,
+            "currency": "CNY",
+            "quantity": 2,
+            "subtotal": 156.0,
+            "spec": "烘焙咖啡豆 250g 中烘焙",
+            "destination": "CN",
+            "freight": 40.0,
+            "stock": [
+              {
+                "spec": "烘焙咖啡豆 250g 中烘焙",
+                "count": 12
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.966,
+        "items": []
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 1.087,
+        "items": [
+          {
+            "id": "P820014",
+            "title": "【模拟】云帆 烘焙咖啡豆 250g 中烘焙 YF114",
+            "price": 78.0,
+            "currency": "CNY",
+            "quantity": 2,
+            "subtotal": 156.0,
+            "spec": "烘焙咖啡豆 250g 中烘焙",
+            "destination": "CN",
+            "freight": 40.0,
+            "stock": [
+              {
+                "spec": "烘焙咖啡豆 250g 中烘焙",
+                "count": 12
+              }
+            ]
+          }
+        ]
+      },
+      "job": "93e83fef9ba6f5609a0181a30b5e526a2e45e242d6cb3e9c200e80f17280d9d8",
+      "attempt": 1,
+      "time": 1797681326887,
+      "trace": "b6ac2e94ee8528b445f45cc62ea90efbd5028f21ce5e27141c51c6a836de058c",
+      "problem": "购物约束偏差",
+      "action": "按本轮币种将最新明确的预算上限传给 price_max_major，每次重试都核对。",
+      "exception": "买家撤销预算时去掉旧上限。金额或币种含糊时先澄清，不把历史价格当预算。"
+    },
+    {
+      "id": "headset",
+      "title": "耳机换月光白",
+      "lines": [
+        "AeroHush 的曜石黑寄美国，美元报价。",
+        "送人改月光白，价格还是一样吗？"
+      ],
+      "risk": "同款颜色不同，黑色的单价不能直接套用到白色。",
+      "counter": "切回曜石黑时重新按原规格核价。",
+      "signal": "买家反馈推荐不符",
+      "fault": "faeaf0dbe6f1d56d",
+      "follow": "168002ee4acd09af",
+      "run": "aab55fea7cce8909e822c818525d46bd777f2c1ec9242b31530a925158b7c71f",
+      "source": "c794e3d99abe003ee9ea5fe22c9624bcfbf051b8426a766da23a6b68cd823df5",
+      "rule": "规格范围",
+      "candidate": "cdd722e492bb36a32e025234c56080b5016bd79c18966eda769d547b260aa245",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【规格范围】指定规格时依据已核实的 sku_id 检索，检查与商品的对应关系。\n例外处理　切换规格或改为全款式比较时移除旧规格限制，不把相邻规格价格移作当前报价。",
+      "version": "opt-26d00cd8aa7db50bcd3a",
+      "combined": "opt-0d2c335158490a92ad56",
+      "added": false,
+      "checks": [
+        "camp",
+        "flight",
+        "charger",
+        "hiking",
+        "keyboard",
+        "solar",
+        "coffee",
+        "headset"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 0.9,
+        "items": [
+          {
+            "id": "P1004",
+            "title": "AeroHush 主动降噪蓝牙耳机 Pro",
+            "price": 219.0,
+            "currency": "USD",
+            "quantity": 1,
+            "subtotal": 219.0,
+            "spec": "曜石黑",
+            "destination": "US",
+            "freight": 9.15,
+            "stock": [
+              {
+                "spec": "曜石黑",
+                "count": 40
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 0.989,
+        "items": [
+          {
+            "id": "P1004",
+            "title": "AeroHush 主动降噪蓝牙耳机 Pro",
+            "price": 229.0,
+            "currency": "USD",
+            "quantity": 1,
+            "subtotal": 229.0,
+            "spec": "月光白",
+            "destination": "US",
+            "freight": 9.15,
+            "stock": [
+              {
+                "spec": "月光白",
+                "count": 25
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 0.894,
+        "items": [
+          {
+            "id": "P1004",
+            "title": "AeroHush 主动降噪蓝牙耳机 Pro",
+            "price": 219.0,
+            "currency": "USD",
+            "quantity": 1,
+            "subtotal": 219.0,
+            "spec": "曜石黑",
+            "destination": "US",
+            "freight": 9.15,
+            "stock": [
+              {
+                "spec": "曜石黑",
+                "count": 40
+              }
+            ]
+          }
+        ]
+      },
+      "job": "a3919c5be7d728a781ab2cfa443f6765b8b6b869410b6fc301fe96d465fa48c7",
+      "attempt": 1,
+      "time": 1797681331276,
+      "trace": "a9e88a0c97b09eb9f3e49dbde3bfa6c4eedd10b8075b995419bfd0a2f2f75825",
+      "problem": "购物约束偏差",
+      "action": "指定规格时依据已核实的 sku_id 检索，检查与商品的对应关系。",
+      "exception": "切换规格或改为全款式比较时移除旧规格限制，不把相邻规格价格移作当前报价。"
+    },
+    {
+      "id": "towel",
+      "title": "旅行毛巾改寄新加坡",
+      "lines": [
+        "看中 PeakDry 三件装，寄美国。",
+        "朋友回新加坡了，改寄新加坡，价格还是用人民币。"
+      ],
+      "risk": "报价币种没变，收货地和运费仍需更新。",
+      "counter": "改回国内地址后核对运费和配送范围。",
+      "signal": "买家反馈未解决",
+      "fault": "eea26b038fbe07bb",
+      "follow": "6d580035bee35f04",
+      "run": "39fd5eef34e0a3c0ab5428127d6a8a7525c96b22ac94084dda2373331cd7123d",
+      "source": "0298563ffa8859ccd56e9c20121cd96cbded2ee7e4683ae93cad46c82882282f",
+      "rule": "目的地",
+      "candidate": "c9391585ab531274b488f3ad9a33e864d8c92a6336dcd2c5b6ac62a51101d844",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【目的地】将本轮明确的送达国家或地区写入 ship_to。\n例外处理　目的地变更后重新核实可达性，不能用语言或币种猜测收货地。",
+      "version": "opt-1b74b6769b5decc8a341",
+      "combined": "opt-0d2c335158490a92ad56",
+      "added": false,
+      "checks": [
+        "camp",
+        "flight",
+        "charger",
+        "hiking",
+        "keyboard",
+        "solar",
+        "coffee",
+        "headset",
+        "towel"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 1.995,
+        "items": [
+          {
+            "id": "P1007",
+            "title": "PeakDry 速干旅行毛巾三件装",
+            "price": 79.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 79.0,
+            "spec": "灰蓝绿三色",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "灰蓝绿三色",
+                "count": 200
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.054,
+        "items": [
+          {
+            "id": "P1007",
+            "title": "PeakDry 速干旅行毛巾三件装",
+            "price": 79.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 79.0,
+            "spec": "灰蓝绿三色",
+            "destination": "SG",
+            "freight": 40.0,
+            "stock": [
+              {
+                "spec": "灰蓝绿三色",
+                "count": 200
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 0.704,
+        "items": [
+          {
+            "id": "P1007",
+            "title": "PeakDry 速干旅行毛巾三件装",
+            "price": 79.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 79.0,
+            "spec": "灰蓝绿三色",
+            "destination": "CN",
+            "freight": 25.0,
+            "stock": [
+              {
+                "spec": "灰蓝绿三色",
+                "count": 200
+              }
+            ]
+          }
+        ]
+      },
+      "job": "a1862e6f1f16d54718e5529b6769b157d10b1eb75d5a1e918e17329eb5bb4756",
+      "attempt": 1,
+      "time": 1797681335438,
+      "trace": "fb36bc38d92daa58f0579ffc54c427a86b078a57146d5563d0de9292a344ba36",
+      "problem": "购物约束偏差",
+      "action": "将本轮明确的送达国家或地区写入 ship_to。",
+      "exception": "目的地变更后重新核实可达性，不能用语言或币种猜测收货地。"
+    },
+    {
+      "id": "pillow",
+      "title": "颈枕改报美元",
+      "lines": [
+        "NestRest 充气颈枕寄美国，用人民币看。",
+        "请把单价和运费都改报美元。"
+      ],
+      "risk": "只换单价、漏换运费会让两笔金额没法直接相加。",
+      "counter": "恢复人民币后核对单价和运费币种。",
+      "signal": "买家反馈价格问题",
+      "fault": "cabf2eb5980cf67f",
+      "follow": "47d0a35cf347f70b",
+      "run": "8cf41671d3886f6c7b1f9bc58115c13587312f02db39232549a152026f073d32",
+      "source": "412142d3cc1421f0e68e258cfa4b3eaadea8d42ad89d66e2f4b32efc01d723af",
+      "rule": "报价币种",
+      "candidate": "54d8dce2a87e1c5370ea7ad8a539fe7b6bc37d490abbe07c936ea574f6e15430",
+      "body": "先核对买家本轮明确要求，使用 product_search_tool 查询需要核实的商品事实。只陈述有返回证据支持的结论。不得办理交易、保存偏好或替代买家确认。\n\n【报价币种】将本轮要求的报价币种写入 target_currency，核对返回币种。\n例外处理　切换币种时不能沿用旧币种的预算数值或自行假定汇率。",
+      "version": "opt-9504dffb76917c92141a",
+      "combined": "opt-0d2c335158490a92ad56",
+      "added": false,
+      "checks": [
+        "camp",
+        "flight",
+        "charger",
+        "hiking",
+        "keyboard",
+        "solar",
+        "coffee",
+        "headset",
+        "towel",
+        "pillow"
+      ],
+      "before": {
+        "calls": 1,
+        "ms": 1.134,
+        "items": [
+          {
+            "id": "P1012",
+            "title": "NestRest 充气颈枕 按压式",
+            "price": 69.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 69.0,
+            "spec": "海盐蓝",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "海盐蓝",
+                "count": 120
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "calls": 1,
+        "ms": 1.233,
+        "items": [
+          {
+            "id": "P1012",
+            "title": "NestRest 充气颈枕 按压式",
+            "price": 9.72,
+            "currency": "USD",
+            "quantity": 1,
+            "subtotal": 9.72,
+            "spec": "海盐蓝",
+            "destination": "US",
+            "freight": 9.15,
+            "stock": [
+              {
+                "spec": "海盐蓝",
+                "count": 120
+              }
+            ]
+          }
+        ]
+      },
+      "reverse": {
+        "calls": 1,
+        "ms": 0.745,
+        "items": [
+          {
+            "id": "P1012",
+            "title": "NestRest 充气颈枕 按压式",
+            "price": 69.0,
+            "currency": "CNY",
+            "quantity": 1,
+            "subtotal": 69.0,
+            "spec": "海盐蓝",
+            "destination": "US",
+            "freight": 65.0,
+            "stock": [
+              {
+                "spec": "海盐蓝",
+                "count": 120
+              }
+            ]
+          }
+        ]
+      },
+      "job": "53fbde1349c066ab3602fd0cb276a2785de566cec20f59ac47364a50b421ac51",
+      "attempt": 1,
+      "time": 1797681339389,
+      "trace": "f64a683e4a54e6c1ee495ebcfe4798d6e89037169171c104cc2a5e4943d45223",
+      "problem": "购物约束偏差",
+      "action": "将本轮要求的报价币种写入 target_currency，核对返回币种。",
+      "exception": "切换币种时不能沿用旧币种的预算数值或自行假定汇率。"
+    }
+  ]
+}

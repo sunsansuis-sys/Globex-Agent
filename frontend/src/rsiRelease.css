@@ -1,0 +1,16 @@
+.rs-evolution{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.rs-evolution .rs-toolbar{margin-bottom:0}
+.rs-evolution .rs-split{flex-wrap:wrap}
+.rs-evolution .rc-study>summary{cursor:pointer;color:#284fb0;padding:16px 22px;background:white;border-radius:12px}
+.rp-panel p,.rp-result{line-height:1.7;color:#51627f;margin:10px 0 0;font-size:14px}
+.rp-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px;margin:16px 0}
+.rs-page .rp-options button{background:white;display:grid;gap:6px;color:#475975;text-align:left;padding:15px;border:1px solid #dce4f5;border-radius:11px}
+.rp-options b{font-size:16px;color:#142447}
+.rs-page .rp-options button[aria-pressed=true]{background:#eef3ff;border-color:#3156d9;color:#2345bc}
+.rp-preview{margin-top:15px;padding:12px 16px;border-radius:10px;background:#f5f8ff}
+.rp-preview summary{cursor:pointer;color:#244ebc}
+.rp-preview strong{color:#172e5c}
+.rp-check{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin-top:16px;font-size:14px}
+.rp-result{background:#fff6ea;color:#784516;border-radius:10px;padding:14px}
+.rs-page .rp-panel button:disabled{background:#e9edf6;color:#62708a;cursor:not-allowed;border-radius:8px;padding:8px 12px}
+.rp-result button{margin-top:10px}

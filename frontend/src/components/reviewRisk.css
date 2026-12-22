@@ -1,0 +1,18 @@
+.review-risk {
+  margin-block: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d6e5de;
+  background: #f6faf8;
+  border-radius: 12px;
+  text-align: left;
+  color: #253e39;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+.review-risk summary { cursor: pointer; color: #165746; font-weight: 600; }
+.review-risk small { font-size: 12px; color: #485f59; }
+.review-risk > small { display: block; margin-top: 6px; }
+.review-risk > div { padding: 4px 0; border-bottom: 1px solid #dce9e3; }
+

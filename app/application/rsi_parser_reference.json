@@ -1,0 +1,11 @@
+{
+  "parser_sha256": "c7183a803c30da9d3003ca796fee4aeda927cfbe196de8483bb813b03e48afd2",
+  "observations": {
+    "product": "bound",
+    "sku": "bound",
+    "quoted_product": "ask",
+    "pair": "lost",
+    "detail": "ask",
+    "conflict": "ask"
+  }
+}

@@ -1,0 +1,37 @@
+.shopping-task {
+  margin: 14px 0; padding: 14px 16px; border: 1px solid #d9e5e0;
+  border-radius: 14px; background: #f6faf8; color: #294a40;
+  font-size: 13px; line-height: 1.6; overflow-wrap: anywhere;
+}
+.shopping-task header, .shopping-task div, .shopping-task ul {
+  display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
+  justify-content: space-between;
+}
+.shopping-task ul {
+  justify-content: start; margin: 9px 0 0; padding: 0; list-style: none;
+}
+.shopping-task li {
+  padding: 2px 9px; background: white; border: 1px solid #d9e5e0; border-radius: 8px;
+}
+.shopping-task p, .shopping-task div { margin: 8px 0 0; color: #455f55; }
+.shopping-task button {
+  padding: 8px 14px; color: white; background: #14614d; border-radius: 9px;
+  border: 0; cursor: pointer;
+}
+.shopping-task button:disabled { opacity: .6; cursor: default; }
+.requirement-editor { margin-top: 10px; border-top: 1px solid #d9e5e0; }
+.requirement-editor summary { padding-top: 10px; cursor: pointer; color: #14614d; font-weight: 600; }
+.requirement-editor .requirement-meta { gap: 4px 8px; margin-top: 4px; font-size: 12px; }
+.requirement-editor fieldset { border: none; min-width: 0; padding: 0; margin: 12px 0 0; }
+.requirement-editor legend { padding: 0; }
+.requirement-editor .requirement-fields {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+}
+.requirement-fields input, .requirement-fields select {
+  display: block; width: 100%; min-width: 0; margin-top: 3px; padding: 7px;
+  font: inherit; background: white; color: inherit; border: 1px solid #adc7bc; border-radius: 7px;
+}
+.requirement-editor fieldset fieldset label { display: inline-flex; align-items: center; margin: 4px 10px 0 0; }
+.requirement-editor input[type="checkbox"] { accent-color: #14614d; margin: 0 4px 0 0; }
+.requirement-editor .requirement-actions { justify-content: start; margin-top: 12px; }
+.requirement-actions button[type="button"] { color: #14614d; border: 1px solid #adc7bc; background: white; }

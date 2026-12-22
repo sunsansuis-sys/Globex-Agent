@@ -1,0 +1,40 @@
+.business-cases .ai-review{
+  padding:20px 22px;margin-bottom:26px;background:white;
+  border:1px solid #dbe4f5;border-radius:16px;
+  box-shadow:0 3px 12px #2b4a9010;line-height:1.65;
+}
+.ai-review header,.ai-review h3,.ai-review .ai-controls{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+}
+.ai-review header{justify-content:space-between}
+.ai-review h3,.ai-review h4{margin:0;color:#15223c}
+.ai-review h3 svg{width:20px;height:20px;fill:none;stroke:#2854ed;stroke-width:1.7}
+.ai-review header span,.ai-review summary b{
+  padding:3px 9px;border-radius:7px;font-size:12px;font-weight:600;
+  background:#f0f3fa;color:#53627b;
+}
+.ai-review header span[data-active=true],.ai-review summary b[data-state=clear]{background:#e6f8f1;color:#09765b}
+.business-cases .ai-review p{margin:8px 0;color:#526481;font-size:14px}
+.business-cases .ai-review [role=alert]{color:#a84413}
+.ai-review .ai-controls{margin-top:16px}
+.ai-review .ai-controls button:not(.rs-primary),.ai-review .ai-controls select{
+  background:white;border:1px solid #d1dcf3;border-radius:9px;color:#334b75;
+  font-size:13px;min-height:38px;padding:6px 13px;
+}
+.ai-review .ai-controls button:not(.rs-primary):hover{background:#edf2ff;color:#2446ba}
+.ai-review .ai-consent{margin-top:14px;padding:14px 18px;background:#f3f7ff;border-radius:12px}
+.ai-log{margin-top:20px;max-height:520px;overflow:auto}
+.ai-log details{margin:10px 0 0;padding:10px 4px 2px}
+.ai-log summary b{margin-right:10px}
+.ai-log summary b[data-state=issue]{color:#974412;background:#fff0df}
+.ai-log summary time{float:right;margin-left:12px;font-size:12px;color:#647491;font-weight:400}
+.ai-log dl{display:grid;gap:10px;margin:10px 0;background:#f6f8fc;border-radius:10px;padding:14px}
+.ai-log dl div{display:grid;grid-template-columns:72px 1fr;gap:6px}
+.ai-log dt{font-weight:600;color:#254cb8}
+.ai-log dd{margin:0;color:#344560}
+@media(max-width:620px){
+  .business-cases .ai-review{padding:15px}
+  .ai-review .ai-controls>*{flex:auto;justify-content:center}
+  .ai-log summary time{display:block;float:none;margin:6px 0}
+  .ai-log dl div{grid-template-columns:1fr;gap:3px}
+}

@@ -1,0 +1,29 @@
+.rc-panel{overflow-wrap:anywhere;line-height:1.65}
+.rc-top,.rc-actions,.rc-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rc-summary b{background:#eef3ff;color:#2249bb;border-radius:8px;font-size:13px;padding:5px 10px}
+.rc-summary{margin-top:12px}
+.rc-top a{margin-left:auto;color:#254dcc}
+.rs-page .rc-panel button,.rc-actions a{font:inherit;cursor:pointer;color:#214ab7;background:none}
+.rs-page .rc-panel p{color:#4b5d78;margin:8px 0}
+.rc-list,.rc-quotes,.rc-flow,.rc-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:16px 0}
+.rs-page .rc-list button,.rs-page .rc-flow button,.rc-quotes>div{background:white;border:1px solid #dce5f3;border-radius:10px;padding:12px 14px;text-align:left;min-width:0}
+.rc-panel strong,.rc-panel small{display:block}
+.rs-page .rc-list button[aria-pressed=true]{background:#eaf0ff;border-color:#305ae0;color:#183bb0;box-shadow:inset 0 0 0 1px #305ae0}
+.rs-page .rc-list button:hover,.rs-page .rc-flow button:hover{border-color:#305ae0}
+.rc-list small{margin-top:4px}
+.rc-detail{background:#f6f8fc;border-radius:12px;padding:16px 20px}
+.rc-panel summary{cursor:pointer;color:#284fb0;padding:5px 0}
+.rc-panel pre{white-space:pre-wrap;font:inherit}
+.rc-quotes{grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px}
+.rc-flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rc-progress{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.rs-page .rc-progress button{background:#e4e9f2;color:#536178;border-radius:6px;padding:6px}
+.rs-page .rc-progress button.retained{background:#d5f2ea;color:#0a674f}
+.rs-page .rc-progress button.current{background:#274ec7;color:white}
+.rc-actions{margin-top:14px;gap:18px}
+.rc-actions a{color:white;background:#2752d4;border-radius:9px;padding:8px 14px}
+.rc-sections{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.rs-page .rc-sections button{padding:6px 10px;border-radius:7px;background:#f3f6fd;color:#485777}
+.rs-page .rc-sections button[aria-pressed=true]{background:#2752d4;color:white}
+@media(max-width:1160px){.rc-list{grid-template-columns:repeat(3,minmax(0,1fr))}.rc-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){.rc-list{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-quotes{grid-template-columns:1fr}.rc-detail{padding:12px}.rs-page .rc-list button{padding:10px}.rc-actions{gap:12px}.rc-progress{grid-template-columns:repeat(5,minmax(0,1fr))}}
