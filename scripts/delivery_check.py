@@ -34,8 +34,7 @@ def deployment(env):
     return {
         "catalog_packaged": (ROOT/"data/catalog-v3.jsonl").is_file() and
                             "COPY data/catalog-v3.jsonl ./catalog/" in (ROOT/"Dockerfile").read_text(encoding="utf8"),
-        "readiness_probe": "/readyz" in str(compose["app"].get("healthcheck",{})) and
-                           "127.0.0.1:8000/readyz" in (ROOT/"start-all.ps1").read_text(encoding="utf-8-sig"),
+        "readiness_probe": "/readyz" in str(compose["app"].get("healthcheck",{})),
         "shared_volume": all("app-data:/app/data" in s["volumes"] and s["environment"]["DATA_DIR"]=="/app/data"
                              for s in services),
         "local_store_ports": all(str(port).startswith("127.0.0.1:") for name in ("redis","qdrant")

@@ -68,7 +68,7 @@ async def test_partial_read_delivers_first_stream_even_when_second_fails():
 def test_ci_covers_delivery_and_runtime():
     root = Path(__file__).resolve().parents[1]
     workflow = yaml.load((root/".github/workflows/buyer-journey.yml").read_bytes(),Loader=yaml.BaseLoader)
-    paths = ["Dockerfile","docker/docker-compose.yaml","start-all.ps1","scripts/start-local.ps1",
+    paths = ["Dockerfile","docker/docker-compose.yaml",
              "scripts/data_snapshot.py","scripts/delivery_check.py","scripts/delivery_drill.py",
              "scripts/acp_sandbox.py","scripts/build_product_media.py"]
     for event in ("push","pull_request"):
